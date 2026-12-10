@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScanStock · Démo</title>
+<meta name="claude:search" content="Interactive demo of ScanStock for a sample clothing shop: after scanning a QR code under a coat, a customer checks which sizes and colors are in stock, reserves one with a pickup code or asks the shop a question. A shop-owner tab shows incoming reservations and questions and lets the owner change stock. Available in French, English, German and Portuguese, like a click-and-collect stock checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--card:#fffdf9;--ink:#15201b;--muted:#5d655f;--line:#e2dbcd;--accent:#1f5a4a;--accent-ink:#fff;--warm:#e39a35;--ok:#2d7a4a;--ok-bg:#e2f1e7;--low:#9a5f0e;--low-bg:#fbeed6;--out:#a8382f;--out-bg:#f8e3e0;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#101512;--card:#1b231f;--ink:#eef1ec;--muted:#a3ada6;--line:#2b3530;--accent:#86c9b0;--accent-ink:#0d1f18;--warm:#f0b25c;--ok:#7fd29d;--ok-bg:#1b2f22;--low:#e9bb6a;--low-bg:#33280f;--out:#f0958b;--out-bg:#3a1f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:14px 12px 40px}
+.app{width:100%;max-width:420px}button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.home{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:var(--ink)}
+.langs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.langs button{border:0;background:none;color:var(--muted);font-weight:700;font-size:12px;padding:5px 8px;border-radius:99px}
+.langs button.on{background:var(--ink);color:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.demo{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.switch{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.switch button{border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.switch button.on{background:var(--accent);color:var(--accent-ink)}
+.badge{display:inline-block;min-width:18px;height:18px;line-height:18px;font-size:11px;border-radius:9px;background:var(--warm);color:#1b1307;text-align:center;margin-left:4px;padding:0 5px}
+</style>
+<div class="bar">
+  <a class="home" href="index.html" id="homeLink">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="var(--warm)"/></svg>ScanStock
+  </a>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+</div>
+<div class="top">
+  <span class="demo" data-i="demo"></span>
+  <div class="switch" role="tablist">
+    <button id="tabCustomer" class="on" role="tab" aria-selected="true" data-i="tabC"></button>
+    <button id="tabOwner" role="tab" aria-selected="false"><span data-i="tabO"></span><span id="ownerBadge"></span></button>
+  </div>
+</div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.shop{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:12px}
+.hero{background:var(--bg);border-radius:12px;display:grid;place-items:center;height:190px;margin-bottom:14px}
+h1{font-size:21px;margin:0 0 2px;font-weight:800;letter-spacing:-.01em}
+.price{font-size:18px;margin:0 0 4px;font-weight:700}
+.sub{font-size:13px;color:var(--muted);margin:0}
+.label{font-size:13px;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.color{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px 5px 6px;font-size:14px;font-weight:600}
+.color.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.size{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 2px;text-align:center}
+.size b{display:block;font-size:16px;font-weight:800}
+.size span{display:block;font-size:11px;margin-top:2px;font-weight:700}
+.size.ok span{color:var(--ok)}.size.low span{color:var(--low)}.size.out{opacity:.6}.size.out span{color:var(--out)}
+.size.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.status{border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:14px}
+.status.ok{background:var(--ok-bg);color:var(--ok)}.status.low{background:var(--low-bg);color:var(--low)}.status.out{background:var(--out-bg);color:var(--out)}
+.updated{font-size:12px;color:var(--muted);margin:8px 0 0}
+.btn{width:100%;border:0;border-radius:99px;padding:14px;font-size:16px;font-weight:800;margin-top:10px}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+</style>
+<section id="customerView">
+  <div id="productScreen">
+    <div class="card">
+      <div class="shop"><div class="logo">ML</div><div><strong style="color:var(--ink)">Maison Lumen</strong> · <span data-i="open"></span></div></div>
+      <div class="hero" id="hero" aria-hidden="true"></div>
+      <h1 data-i="item"></h1>
+      <p class="price">€189</p>
+      <p class="sub" data-i="scanned"></p>
+      <p class="label" data-i="color"></p>
+      <div class="colors" id="colors"></div>
+      <p class="label" data-i="sizeLabel"></p>
+      <div class="sizes" id="sizes"></div>
+      <div id="status" class="status ok" role="status"></div>
+      <p class="updated" data-i="updated"></p>
+      <button class="btn primary" id="reserveBtn"></button>
+      <button class="btn ghost" id="askBtn" data-i="ask"></button>
+    </div>
+  </div>
+
+<style>
+.back{border:0;background:none;color:var(--muted);font-size:14px;font-weight:700;padding:0;margin-bottom:10px}
+.summary{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.mini{width:54px;height:54px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none}
+label{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;font:500 16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:80px;resize:vertical}
+.err{color:var(--out);font-size:13px;font-weight:600;margin:6px 0 0;min-height:1em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600}
+.code{font-size:30px;font-weight:800;letter-spacing:3px;text-align:center;background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.done{text-align:center}
+.check{width:56px;height:56px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:4px auto 10px}
+.bubble{border-radius:16px;padding:10px 12px;font-size:14px;margin:8px 0;max-width:85%}
+.me{background:var(--accent);color:var(--accent-ink);margin-left:auto}
+.them{background:var(--bg)}
+.typing{font-size:13px;color:var(--muted)}
+</style>
+  <div id="reserveScreen" hidden>
+    <div class="card">
+      <button class="back" data-back data-i="back"></button>
+      <div class="summary"><div class="mini" id="miniReserve" aria-hidden="true"></div><div><strong data-i="item"></strong><div class="sub" id="reserveWhat"></div></div></div>
+      <form id="reserveForm" novalidate>
+        <label for="rName" data-i="name"></label>
+        <input id="rName" autocomplete="name" placeholder="Ana Silva">
+        <label for="rPhone" data-i="phone"></label>
+        <input id="rPhone" type="tel" autocomplete="tel" placeholder="+352 621 000 000">
+        <p class="err" id="rErr"></p>
+        <button class="btn primary" type="submit" data-i="hold"></button>
+      </form>
+      <p class="sub" style="margin-top:10px" data-i="free"></p>
+    </div>
+  </div>
+
+  <div id="doneScreen" hidden>
+    <div class="card done">
+      <div class="check" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h1 data-i="doneTitle"></h1>
+      <p class="sub" id="doneWhat"></p>
+      <div class="code" id="doneCode"></div>
+      <p class="sub" data-i="doneNote"></p>
+      <button class="btn ghost" data-back data-i="back"></button>
+    </div>
+  </div>
+
+  <div id="askScreen" hidden>
+    <div class="card">
+      <button class="back" data-back data-i="back"></button>
+      <div class="summary"><div class="mini" id="miniAsk" aria-hidden="true"></div><div><strong data-i="askTitle"></strong><div class="sub" data-i="askSub"></div></div></div>
+      <div id="thread"></div>
+      <form id="askForm" novalidate>
+        <textarea id="askText" aria-label="Message"></textarea>
+        <div class="chips" id="quick"></div>
+        <p class="err" id="aErr"></p>
+        <button class="btn primary" type="submit" data-i="send"></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:26px;font-weight:800}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.row:first-child{border-top:0}
+.row .sub{font-size:12px;font-weight:500}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;height:fit-content;white-space:nowrap}
+.tag.new{background:var(--ok-bg);color:var(--ok)}.tag.q{background:var(--low-bg);color:var(--low)}
+.stockrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800}
+.stepper b{min-width:18px;text-align:center}
+h2{font-size:17px;margin:0 0 6px;font-weight:800}
+</style>
+<section id="ownerView" hidden>
+  <div class="stat">
+    <div><b id="sReserv">0</b><span data-i="sRes"></span></div>
+    <div><b id="sQ">0</b><span data-i="sQ"></span></div>
+  </div>
+  <div class="card"><h2 data-i="inbox"></h2><div id="inbox"></div></div>
+  <div class="card"><h2 id="stockTitle"></h2><p class="sub" style="margin-bottom:6px" data-i="stockHint"></p><div id="stockEdit"></div></div>
+</section>
+
+</div>
+
+<script>
+const D={
+fr:{demo:"Démo · boutique fictive",tabC:"Client",tabO:"Commerçant",open:"ouvert jusqu'à 18h30",item:"Manteau en laine",scanned:"Vous avez scanné l'article en vitrine · Réf. ML-2041",color:"Couleur",colors:{camel:"Camel",navy:"Marine"},sizeLabel:"Taille · touchez pour vérifier",out:"Épuisé",last:"Dernier",left:"{n} restants",
+stOut:"La taille {s} en {c} est épuisée.",stAlt:" Disponible en {o}.",stOne:"Taille {s} en {c} : plus qu'un en boutique. Réservez-le avant qu'il parte.",stMany:"Taille {s} en {c} : {n} en boutique en ce moment.",updated:"Stock mis à jour il y a 2 minutes",reserve:"Réserver jusqu'à 18h",notify:"Me prévenir quand il revient",ask:"Poser une question",back:"‹ Retour à l'article",
+name:"Votre nom",phone:"Téléphone, pour le rappel de retrait",hold:"Réservez-le pour moi",free:"Gratuit. Rien à payer maintenant, vous réglez en boutique.",errName:"Indiquez d'abord votre nom.",errPhone:"Indiquez un numéro pour le rappel.",doneTitle:"Il est à vous jusqu'à 18h",doneNote:"Montrez ce code au comptoir. Nous vous envoyons un rappel par SMS à 17h.",
+askTitle:"Écrire à Maison Lumen",askSub:"Réponse en général en quelques minutes",askPh:"La taille M revient-elle en marine ?",quick:["L'avez-vous dans une autre taille ?","Puis-je l'essayer aujourd'hui ?","Sera-t-il bientôt en soldes ?"],send:"Envoyer",errAsk:"Écrivez d'abord une question.",typing:"Maison Lumen écrit…",reply:"Bonjour ! Nous recevons une livraison vendredi, avec d'autres tailles. Voulez-vous qu'on vous en mette un de côté ?",notifyMsg:"Prévenez-moi quand la taille {s} en {c} revient, s'il vous plaît.",
+sRes:"Réservations aujourd'hui",sQ:"Questions en attente",inbox:"Boîte de réception",empty:"Rien pour l'instant. Passez à la vue client, réservez le manteau ou posez une question, puis revenez ici.",stock:"Stock · Manteau en laine",stockHint:"Touchez + ou − à chaque vente. Vos clients le voient aussitôt.",resTitle:"{name} a réservé {c} · {s}",resSub:"Code {code} · retrait avant 18h",qTitle:"Question sur le manteau",tagRes:"Réservé",tagQ:"Question"},
+en:{demo:"Demo · sample shop",tabC:"Customer",tabO:"Shop owner",open:"open until 18:30",item:"Wool blend coat",scanned:"You scanned the item in the window · Ref. ML-2041",color:"Color",colors:{camel:"Camel",navy:"Navy"},sizeLabel:"Size · tap to check",out:"Sold out",last:"Last one",left:"{n} left",
+stOut:"Size {s} in {c} is sold out.",stAlt:" It's available in {o}.",stOne:"Size {s} in {c}: 1 left in the shop. Reserve it before it goes.",stMany:"Size {s} in {c}: {n} in the shop right now.",updated:"Stock updated 2 minutes ago",reserve:"Reserve until 18:00",notify:"Notify me when it's back",ask:"Ask the shop",back:"‹ Back to item",
+name:"Your name",phone:"Phone, for the pickup reminder",hold:"Hold it for me",free:"Free. Nothing to pay now, you pay in the shop.",errName:"Enter your name first.",errPhone:"Enter a phone number so we can remind you.",doneTitle:"It's yours until 18:00",doneNote:"Show this code at the counter. We'll text you a reminder at 17:00.",
+askTitle:"Ask Maison Lumen",askSub:"Staff usually answer in a few minutes",askPh:"Will size M come back in navy?",quick:["Do you have it in another size?","Can I try it on today?","Is it on sale soon?"],send:"Send",errAsk:"Write a question first.",typing:"Maison Lumen is typing…",reply:"Hi! We get a new delivery on Friday, with more sizes. Want us to hold one for you?",notifyMsg:"Please let me know when size {s} in {c} is back.",
+sRes:"Reservations today",sQ:"Questions waiting",inbox:"Inbox",empty:"Nothing yet. Switch to the customer view, reserve the coat or ask a question, then come back here.",stock:"Stock · Wool blend coat",stockHint:"Tap + or − when something sells. Customers see it instantly.",resTitle:"{name} reserved {c} · {s}",resSub:"Code {code} · pickup before 18:00",qTitle:"Question about the coat",tagRes:"Reserved",tagQ:"Question"},
+de:{demo:"Demo · Beispielgeschäft",tabC:"Kunde",tabO:"Händler",open:"geöffnet bis 18:30",item:"Wollmantel",scanned:"Sie haben den Artikel im Schaufenster gescannt · Ref. ML-2041",color:"Farbe",colors:{camel:"Camel",navy:"Marineblau"},sizeLabel:"Größe · antippen zum Prüfen",out:"Ausverkauft",last:"Letztes",left:"{n} übrig",
+stOut:"Größe {s} in {c} ist ausverkauft.",stAlt:" In {o} verfügbar.",stOne:"Größe {s} in {c}: nur noch 1 im Laden. Jetzt reservieren, bevor es weg ist.",stMany:"Größe {s} in {c}: {n} gerade im Laden.",updated:"Bestand vor 2 Minuten aktualisiert",reserve:"Bis 18 Uhr reservieren",notify:"Benachrichtigen, wenn wieder da",ask:"Frage an den Laden",back:"‹ Zurück zum Artikel",
+name:"Ihr Name",phone:"Telefon, für die Abholerinnerung",hold:"Für mich zurücklegen",free:"Kostenlos. Jetzt nichts zahlen, Sie bezahlen im Laden.",errName:"Bitte zuerst Ihren Namen eingeben.",errPhone:"Bitte eine Telefonnummer für die Erinnerung angeben.",doneTitle:"Bis 18 Uhr für Sie reserviert",doneNote:"Zeigen Sie diesen Code an der Kasse. Um 17 Uhr erhalten Sie eine SMS-Erinnerung.",
+askTitle:"Maison Lumen fragen",askSub:"Antwort meist in wenigen Minuten",askPh:"Kommt Größe M in Marineblau wieder?",quick:["Gibt es das in einer anderen Größe?","Kann ich es heute anprobieren?","Kommt es bald in den Sale?"],send:"Senden",errAsk:"Bitte zuerst eine Frage schreiben.",typing:"Maison Lumen schreibt…",reply:"Hallo! Am Freitag kommt eine neue Lieferung mit weiteren Größen. Sollen wir Ihnen einen zurücklegen?",notifyMsg:"Bitte sagen Sie mir Bescheid, wenn Größe {s} in {c} wieder da ist.",
+sRes:"Reservierungen heute",sQ:"Offene Fragen",inbox:"Posteingang",empty:"Noch nichts. Wechseln Sie zur Kundenansicht, reservieren Sie den Mantel oder stellen Sie eine Frage, und kommen Sie dann zurück.",stock:"Bestand · Wollmantel",stockHint:"Tippen Sie + oder −, wenn etwas verkauft wird. Kunden sehen es sofort.",resTitle:"{name} hat {c} · {s} reserviert",resSub:"Code {code} · Abholung bis 18 Uhr",qTitle:"Frage zum Mantel",tagRes:"Reserviert",tagQ:"Frage"},
+pt:{demo:"Demo · loja fictícia",tabC:"Cliente",tabO:"Lojista",open:"aberto até às 18h30",item:"Casaco de lã",scanned:"Digitalizou o artigo da montra · Ref. ML-2041",color:"Cor",colors:{camel:"Camelo",navy:"Azul-marinho"},sizeLabel:"Tamanho · toque para verificar",out:"Esgotado",last:"Último",left:"Restam {n}",
+stOut:"O tamanho {s} em {c} está esgotado.",stAlt:" Disponível em {o}.",stOne:"Tamanho {s} em {c}: resta 1 na loja. Reserve antes que desapareça.",stMany:"Tamanho {s} em {c}: {n} na loja neste momento.",updated:"Stock atualizado há 2 minutos",reserve:"Reservar até às 18h",notify:"Avisar-me quando voltar",ask:"Perguntar à loja",back:"‹ Voltar ao artigo",
+name:"O seu nome",phone:"Telemóvel, para o lembrete de levantamento",hold:"Guardar para mim",free:"Grátis. Não paga agora, paga na loja.",errName:"Indique primeiro o seu nome.",errPhone:"Indique um número para o lembrete.",doneTitle:"É seu até às 18h",doneNote:"Mostre este código no balcão. Enviamos um lembrete por SMS às 17h.",
+askTitle:"Perguntar à Maison Lumen",askSub:"Resposta normalmente em poucos minutos",askPh:"O tamanho M volta em azul-marinho?",quick:["Tem noutro tamanho?","Posso experimentar hoje?","Vai entrar em saldos em breve?"],send:"Enviar",errAsk:"Escreva primeiro uma pergunta.",typing:"Maison Lumen está a escrever…",reply:"Olá! Recebemos uma entrega na sexta-feira, com mais tamanhos. Quer que lhe guardemos um?",notifyMsg:"Avise-me quando o tamanho {s} em {c} voltar, por favor.",
+sRes:"Reservas hoje",sQ:"Perguntas por responder",inbox:"Caixa de entrada",empty:"Ainda nada. Mude para a vista de cliente, reserve o casaco ou faça uma pergunta, e depois volte aqui.",stock:"Stock · Casaco de lã",stockHint:"Toque em + ou − quando vender algo. Os clientes veem logo.",resTitle:"{name} reservou {c} · {s}",resSub:"Código {code} · levantar até às 18h",qTitle:"Pergunta sobre o casaco",tagRes:"Reservado",tagQ:"Pergunta"}};
+const LANGS=["fr","en","de","pt"];
+function pickLang(){const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q;try{const s=localStorage.getItem("ss-lang");if(LANGS.includes(s))return s}catch(e){}const n=(navigator.language||"fr").slice(0,2);return LANGS.includes(n)?n:"fr"}
+let lang=pickLang();
+const HEX={camel:"#c19a6b",navy:"#2b3a55"};
+const SIZES=["XS","S","M","L"];
+const stock={camel:{XS:0,S:1,M:3,L:2},navy:{XS:2,S:4,M:0,L:1}};
+let color="camel",size="M",reservations=0,questions=0;
+const inbox=[];
+const $=id=>document.getElementById(id);
+const t=()=>D[lang];
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cname=k=>t().colors[k];
+const coat=(hex,w)=>`<svg width="${w}" height="${w}" viewBox="0 0 100 100"><path d="M38 14 L50 22 L62 14 L78 22 L84 60 L74 62 L72 40 L70 90 L30 90 L28 40 L26 62 L16 60 L22 22 Z" fill="${hex}"/><path d="M50 22 L44 46 L50 90 M50 22 L56 46" stroke="rgba(0,0,0,.25)" stroke-width="1.5" fill="none"/><circle cx="53" cy="56" r="1.8" fill="rgba(0,0,0,.35)"/><circle cx="53" cy="68" r="1.8" fill="rgba(0,0,0,.35)"/></svg>`;
+const level=n=>n===0?"out":n<=1?"low":"ok";
+const levelText=n=>n===0?t().out:n===1?t().last:fill(t().left,{n});
+
+function renderProduct(){
+  $("hero").innerHTML=coat(HEX[color],170);
+  $("colors").innerHTML=Object.keys(HEX).map(k=>`<button class="color${k===color?" on":""}" data-color="${k}" aria-pressed="${k===color}"><span class="dot" style="background:${HEX[k]}"></span>${cname(k)}</button>`).join("");
+  $("sizes").innerHTML=SIZES.map(s=>{const n=stock[color][s];return `<button class="size ${level(n)}${s===size?" on":""}" data-size="${s}" aria-pressed="${s===size}"><b>${s}</b><span>${levelText(n)}</span></button>`}).join("");
+  const n=stock[color][size],st=$("status");st.className="status "+level(n);
+  if(n===0){const o=Object.keys(HEX).find(k=>k!==color&&stock[k][size]>0);st.textContent=fill(t().stOut,{s:size,c:cname(color)})+(o?fill(t().stAlt,{o:cname(o)}):"")}
+  else st.textContent=fill(n===1?t().stOne:t().stMany,{s:size,c:cname(color),n});
+  $("reserveBtn").textContent=n===0?t().notify:t().reserve;
+}
+$("colors").addEventListener("click",e=>{const b=e.target.closest("[data-color]");if(b){color=b.dataset.color;renderProduct()}});
+$("sizes").addEventListener("click",e=>{const b=e.target.closest("[data-size]");if(b){size=b.dataset.size;renderProduct()}});
+function show(id){["productScreen","reserveScreen","doneScreen","askScreen"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{show("productScreen");renderProduct()}));
+
+$("reserveBtn").addEventListener("click",()=>{
+  if(stock[color][size]===0){$("miniAsk").innerHTML=coat(HEX[color],44);$("askText").value=fill(t().notifyMsg,{s:size,c:cname(color)});$("aErr").textContent="";show("askScreen");return}
+  $("miniReserve").innerHTML=coat(HEX[color],44);$("reserveWhat").textContent=`${cname(color)} · ${size} · €189`;$("rErr").textContent="";show("reserveScreen");
+});
+["rName","rPhone"].forEach(id=>$(id).addEventListener("input",()=>$("rErr").textContent=""));
+$("reserveForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("rName").value.trim(),phone=$("rPhone").value.trim();
+  if(!name){$("rErr").textContent=t().errName;return}
+  if(phone.replace(/\D/g,"").length<6){$("rErr").textContent=t().errPhone;return}
+  const code="ML-"+Math.floor(1000+Math.random()*9000);
+  stock[color][size]--;reservations++;
+  inbox.unshift({type:"res",name,c:color,s:size,code});
+  $("doneWhat").textContent=`${t().item} · ${cname(color)} · ${size}`;$("doneCode").textContent=code;
+  $("rName").value="";$("rPhone").value="";show("doneScreen");renderOwner();
+});
+
+function renderQuick(){$("quick").innerHTML=t().quick.map(q=>`<button type="button" class="chip">${esc(q)}</button>`).join("");$("askText").placeholder=t().askPh}
+$("quick").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){$("askText").value=b.textContent;$("aErr").textContent=""}});
+$("askBtn").addEventListener("click",()=>{$("miniAsk").innerHTML=coat(HEX[color],44);$("aErr").textContent="";show("askScreen")});
+$("askText").addEventListener("input",()=>$("aErr").textContent="");
+$("askForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const text=$("askText").value.trim();
+  if(!text){$("aErr").textContent=t().errAsk;return}
+  const th=$("thread");
+  th.insertAdjacentHTML("beforeend",`<div class="bubble me">${esc(text)}</div><p class="typing" id="typing">${esc(t().typing)}</p>`);
+  $("askText").value="";questions++;inbox.unshift({type:"q",text});renderOwner();
+  setTimeout(()=>{const ty=$("typing");if(ty)ty.remove();th.insertAdjacentHTML("beforeend",`<div class="bubble them">${esc(t().reply)}</div>`)},1600);
+});
+
+function renderOwner(){
+  $("sReserv").textContent=reservations;$("sQ").textContent=questions;
+  $("ownerBadge").innerHTML=inbox.length?`<span class="badge">${inbox.length}</span>`:"";
+  $("stockTitle").textContent=t().stock;
+  $("inbox").innerHTML=inbox.length?inbox.map(i=>i.type==="res"
+    ?`<div class="row"><div><div>${esc(fill(t().resTitle,{name:i.name,c:cname(i.c),s:i.s}))}</div><div class="sub">${esc(fill(t().resSub,{code:i.code}))}</div></div><span class="tag new">${t().tagRes}</span></div>`
+    :`<div class="row"><div><div>${esc(t().qTitle)}</div><div class="sub">${esc(i.text)}</div></div><span class="tag q">${t().tagQ}</span></div>`).join("")
+    :`<p class="sub">${esc(t().empty)}</p>`;
+  $("stockEdit").innerHTML=Object.keys(HEX).map(c=>SIZES.map(s=>`<div class="stockrow"><span>${cname(c)} · ${s}</span><div class="stepper"><button data-c="${c}" data-s="${s}" data-d="-1" aria-label="−1 ${cname(c)} ${s}">−</button><b>${stock[c][s]}</b><button data-c="${c}" data-s="${s}" data-d="1" aria-label="+1 ${cname(c)} ${s}">+</button></div></div>`).join("")).join("");
+}
+$("stockEdit").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const c=b.dataset.c,s=b.dataset.s;stock[c][s]=Math.max(0,stock[c][s]+Number(b.dataset.d));renderOwner();renderProduct()});
+
+function tab(owner){
+  $("customerView").hidden=owner;$("ownerView").hidden=!owner;
+  $("tabCustomer").classList.toggle("on",!owner);$("tabOwner").classList.toggle("on",owner);
+  $("tabCustomer").setAttribute("aria-selected",!owner);$("tabOwner").setAttribute("aria-selected",owner);window.scrollTo(0,0);
+}
+$("tabCustomer").addEventListener("click",()=>tab(false));
+$("tabOwner").addEventListener("click",()=>tab(true));
+
+function apply(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t()[el.dataset.i];if(typeof v==="string")el.textContent=v});
+  $("langs").innerHTML=LANGS.map(l=>`<button data-l="${l}" class="${l===lang?"on":""}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
+  $("homeLink").setAttribute("href","index.html?lang="+lang);
+  renderQuick();renderProduct();renderOwner();
+}
+$("langs").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("ss-lang",lang)}catch(e){}apply()});
+apply();
+</script>
+</body>
+</html>
