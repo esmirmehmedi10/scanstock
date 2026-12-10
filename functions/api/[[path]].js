@@ -294,6 +294,54 @@ async function admin(context, shop, p, method) {
       return json({ ok: true });
     }
   }
+  if (r === "import" && method === "POST") {
+    const d = await body(request);
+    const list = Array.isArray(d.items) ? d.items.slice(0, 200) : [];
+    if (!list.length) fail(400, "invalid");
+    const { results: existing } = await env.DB.prepare("SELECT id, name FROM items WHERE shop_id=?").bind(shop.id).all();
+    const byName = new Map(existing.map((e) => [e.name.trim().toLowerCase(), e.id]));
+    const t = nowIso();
+    const stmts = [];
+    let added = 0, updated = 0;
+    for (const raw of list) {
+      const name = str(raw.name, 120);
+      if (!name) continue;
+      const vars = (Array.isArray(raw.variants) ? raw.variants : []).slice(0, 300).map((v) => ({ color: str(v.color, 40), size: str(v.size, 20), qty: int(v.qty, 0, 99999) }));
+      if (!vars.length) vars.push({ color: "", size: "", qty: 0 });
+      const price = int(raw.price_cents, 0, 10_000_000);
+      const id = byName.get(name.toLowerCase());
+      if (!id) {
+        const nid = rid(10);
+        byName.set(name.toLowerCase(), nid);
+        stmts.push(env.DB.prepare("INSERT INTO items (id, shop_id, name, price_cents, description, ref, active, updated_at, created_at) VALUES (?,?,?,?,?,?,1,?,?)")
+          .bind(nid, shop.id, name, price, str(raw.description, 600), str(raw.ref, 40), t, t));
+        const seen = new Set();
+        vars.forEach((v, i) => {
+          const k = v.color + "|" + v.size;
+          if (seen.has(k)) return; seen.add(k);
+          stmts.push(env.DB.prepare("INSERT INTO variants (id, item_id, color, size, qty, pos) VALUES (?,?,?,?,?,?)").bind(rid(10), nid, v.color, v.size, v.qty, i));
+        });
+        added++;
+      } else {
+        const { results: old } = await env.DB.prepare("SELECT id, color, size, pos FROM variants WHERE item_id=?").bind(id).all();
+        const map = new Map(old.map((o) => [o.color + "|" + o.size, o.id]));
+        let pos = old.reduce((m, o) => Math.max(m, o.pos), -1) + 1;
+        for (const v of vars) {
+          const k = v.color + "|" + v.size;
+          if (map.has(k)) stmts.push(env.DB.prepare("UPDATE variants SET qty=? WHERE id=?").bind(v.qty, map.get(k)));
+          else { const vid = rid(10); map.set(k, vid); stmts.push(env.DB.prepare("INSERT INTO variants (id, item_id, color, size, qty, pos) VALUES (?,?,?,?,?,?)").bind(vid, id, v.color, v.size, v.qty, pos++)); }
+        }
+        // a single empty "one size" placeholder is dropped once real versions arrive
+        const blank = old.find((o) => !o.color && !o.size);
+        if (blank && old.length === 1 && vars.some((v) => v.color || v.size)) stmts.push(env.DB.prepare("DELETE FROM variants WHERE id=?").bind(blank.id));
+        if (price) stmts.push(env.DB.prepare("UPDATE items SET price_cents=?, updated_at=? WHERE id=?").bind(price, t, id));
+        else stmts.push(env.DB.prepare("UPDATE items SET updated_at=? WHERE id=?").bind(t, id));
+        updated++;
+      }
+    }
+    for (let i = 0; i < stmts.length; i += 400) await env.DB.batch(stmts.slice(i, i + 400));
+    return json({ ok: true, added, updated });
+  }
   if (p[0] === "variants" && p[1] && method === "PATCH") {
     const d = await body(request);
     const v = await env.DB.prepare("SELECT v.* FROM variants v JOIN items i ON i.id=v.item_id WHERE v.id=? AND i.shop_id=?").bind(p[1], shop.id).first();

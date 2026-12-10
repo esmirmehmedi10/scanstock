@@ -246,6 +246,8 @@ main{padding:18px 16px 110px;max-width:800px;width:100%;margin:0 auto}
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
@@ -313,6 +315,7 @@ main{padding:18px 16px 110px;max-width:800px;width:100%;margin:0 auto}
 <div id="print"></div>
 
 <script src="/qr.js"></script>
+<script src="/import.js"></script>
 <script>
 "use strict";
 const D={
@@ -322,7 +325,7 @@ en:{"a.inTitle":"Welcome back","a.upTitle":"Set up your shop","a.sub":"Stock, re
 "o.hi":"Hello, {name}","o.newRes":"New reservations","o.newMsg":"Unanswered questions","o.scans":"QR scans","o.today":"reserved today","o.items":"items",
 "o.low":"Running low","o.lowNone":"Nothing is running low.","o.top":"Most scanned","o.topNone":"Scans show here once customers start using your QR codes.","o.left":"{n} left","o.out":"Sold out",
 "o.pushT":"Get alerts on this phone","o.pushD":"A notification as soon as a customer reserves or asks a question.","o.pushB":"Turn on",
-"o.startT":"Add your first item","o.startD":"Give it a name, its sizes and how many you have. Then print its QR label and put it in the window.","o.startB":"Add an item",
+"o.startT":"Add your first item","o.startD":"Give it a name, its sizes and how many you have. Then print its QR label and put it in the window.","o.startB":"Add an item","o.importB":"Import a spreadsheet",
 "i.add":"Add item","i.search":"Search","i.none":"No items yet.","i.noMatch":"No item matches “{q}”.","i.stock":"{n} in stock","i.hidden":"Hidden","i.scans":"{n} scans","i.labels":"QR labels","i.edit":"Edit","i.qr":"QR label","i.view":"Customer view",
 "e.new":"New item","e.edit":"Edit item","e.back":"Items","e.photoAdd":"Add a photo","e.photoChange":"Change photo","e.photoRemove":"Remove","e.name":"Name","e.price":"Price (€)","e.ref":"Reference","e.opt":"optional","e.desc":"Description",
 "e.colors":"Colours","e.sizes":"Sizes","e.colorPh":"e.g. Navy","e.sizePh":"e.g. M","e.addBtn":"Add","e.varHint":"Leave empty if the item comes in just one version.",
@@ -344,7 +347,7 @@ fr:{"a.inTitle":"Bon retour","a.upTitle":"Créez votre boutique","a.sub":"Stock,
 "o.hi":"Bonjour, {name}","o.newRes":"Nouvelles réservations","o.newMsg":"Questions sans réponse","o.scans":"scans QR","o.today":"réservé aujourd'hui","o.items":"articles",
 "o.low":"Bientôt épuisé","o.lowNone":"Rien n'est bientôt épuisé.","o.top":"Les plus scannés","o.topNone":"Les scans apparaîtront ici dès que les clients utiliseront vos codes QR.","o.left":"Plus que {n}","o.out":"Épuisé",
 "o.pushT":"Recevoir les alertes sur ce téléphone","o.pushD":"Une notification dès qu'un client réserve ou pose une question.","o.pushB":"Activer",
-"o.startT":"Ajoutez votre premier article","o.startD":"Donnez-lui un nom, ses tailles et la quantité en stock. Imprimez ensuite son étiquette QR et placez-la en vitrine.","o.startB":"Ajouter un article",
+"o.startT":"Ajoutez votre premier article","o.startD":"Donnez-lui un nom, ses tailles et la quantité en stock. Imprimez ensuite son étiquette QR et placez-la en vitrine.","o.startB":"Ajouter un article","o.importB":"Importer un tableur",
 "i.add":"Ajouter","i.search":"Rechercher","i.none":"Aucun article pour l'instant.","i.noMatch":"Aucun article ne correspond à « {q} ».","i.stock":"{n} en stock","i.hidden":"Masqué","i.scans":"{n} scans","i.labels":"Étiquettes QR","i.edit":"Modifier","i.qr":"Étiquette QR","i.view":"Vue client",
 "e.new":"Nouvel article","e.edit":"Modifier l'article","e.back":"Articles","e.photoAdd":"Ajouter une photo","e.photoChange":"Changer la photo","e.photoRemove":"Retirer","e.name":"Nom","e.price":"Prix (€)","e.ref":"Référence","e.opt":"facultatif","e.desc":"Description",
 "e.colors":"Couleurs","e.sizes":"Tailles","e.colorPh":"ex. Marine","e.sizePh":"ex. M","e.addBtn":"Ajouter","e.varHint":"Laissez vide si l'article n'existe qu'en une seule version.",
@@ -366,7 +369,7 @@ de:{"a.inTitle":"Willkommen zurück","a.upTitle":"Richten Sie Ihr Geschäft ein"
 "o.hi":"Hallo, {name}","o.newRes":"Neue Reservierungen","o.newMsg":"Offene Fragen","o.scans":"QR-Scans","o.today":"heute reserviert","o.items":"Artikel",
 "o.low":"Fast ausverkauft","o.lowNone":"Nichts ist fast ausverkauft.","o.top":"Am häufigsten gescannt","o.topNone":"Scans erscheinen hier, sobald Kunden Ihre QR-Codes nutzen.","o.left":"Noch {n}","o.out":"Ausverkauft",
 "o.pushT":"Mitteilungen auf diesem Handy","o.pushD":"Eine Mitteilung, sobald ein Kunde reserviert oder eine Frage stellt.","o.pushB":"Einschalten",
-"o.startT":"Fügen Sie Ihren ersten Artikel hinzu","o.startD":"Name, Größen und Stückzahl eingeben. Dann das QR-Etikett drucken und ins Schaufenster stellen.","o.startB":"Artikel hinzufügen",
+"o.startT":"Fügen Sie Ihren ersten Artikel hinzu","o.startD":"Name, Größen und Stückzahl eingeben. Dann das QR-Etikett drucken und ins Schaufenster stellen.","o.startB":"Artikel hinzufügen","o.importB":"Tabelle importieren",
 "i.add":"Hinzufügen","i.search":"Suchen","i.none":"Noch keine Artikel.","i.noMatch":"Kein Artikel passt zu „{q}“.","i.stock":"{n} auf Lager","i.hidden":"Ausgeblendet","i.scans":"{n} Scans","i.labels":"QR-Etiketten","i.edit":"Bearbeiten","i.qr":"QR-Etikett","i.view":"Kundenansicht",
 "e.new":"Neuer Artikel","e.edit":"Artikel bearbeiten","e.back":"Artikel","e.photoAdd":"Foto hinzufügen","e.photoChange":"Foto ändern","e.photoRemove":"Entfernen","e.name":"Name","e.price":"Preis (€)","e.ref":"Referenz","e.opt":"optional","e.desc":"Beschreibung",
 "e.colors":"Farben","e.sizes":"Größen","e.colorPh":"z. B. Marine","e.sizePh":"z. B. M","e.addBtn":"Hinzufügen","e.varHint":"Leer lassen, wenn es den Artikel nur in einer Ausführung gibt.",
@@ -388,7 +391,7 @@ pt:{"a.inTitle":"Bem-vindo de volta","a.upTitle":"Crie a sua loja","a.sub":"Stoc
 "o.hi":"Olá, {name}","o.newRes":"Novas reservas","o.newMsg":"Perguntas por responder","o.scans":"leituras QR","o.today":"reservado hoje","o.items":"artigos",
 "o.low":"Quase esgotado","o.lowNone":"Nada está quase esgotado.","o.top":"Mais digitalizados","o.topNone":"As leituras aparecem aqui quando os clientes começarem a usar os seus códigos QR.","o.left":"Restam {n}","o.out":"Esgotado",
 "o.pushT":"Receber alertas neste telemóvel","o.pushD":"Uma notificação assim que um cliente reserva ou faz uma pergunta.","o.pushB":"Ativar",
-"o.startT":"Adicione o seu primeiro artigo","o.startD":"Indique o nome, os tamanhos e quantos tem. Depois imprima a etiqueta QR e coloque-a na montra.","o.startB":"Adicionar artigo",
+"o.startT":"Adicione o seu primeiro artigo","o.startD":"Indique o nome, os tamanhos e quantos tem. Depois imprima a etiqueta QR e coloque-a na montra.","o.startB":"Adicionar artigo","o.importB":"Importar folha de cálculo",
 "i.add":"Adicionar","i.search":"Pesquisar","i.none":"Ainda não há artigos.","i.noMatch":"Nenhum artigo corresponde a «{q}».","i.stock":"{n} em stock","i.hidden":"Oculto","i.scans":"{n} leituras","i.labels":"Etiquetas QR","i.edit":"Editar","i.qr":"Etiqueta QR","i.view":"Vista do cliente",
 "e.new":"Novo artigo","e.edit":"Editar artigo","e.back":"Artigos","e.photoAdd":"Adicionar foto","e.photoChange":"Mudar foto","e.photoRemove":"Remover","e.name":"Nome","e.price":"Preço (€)","e.ref":"Referência","e.opt":"opcional","e.desc":"Descrição",
 "e.colors":"Cores","e.sizes":"Tamanhos","e.colorPh":"ex. Azul-marinho","e.sizePh":"ex. M","e.addBtn":"Adicionar","e.varHint":"Deixe vazio se o artigo só existe numa versão.",
@@ -405,6 +408,7 @@ pt:{"a.inTitle":"Bem-vindo de volta","a.upTitle":"Crie a sua loja","a.sub":"Stoc
 "s.account":"Conta","s.passCur":"Palavra-passe atual","s.passNew":"Nova palavra-passe","s.passB":"Mudar palavra-passe","s.passOk":"Palavra-passe alterada.",
 "ago.now":"agora mesmo","ago.m":"há {n} min","ago.h":"há {n} h","ago.d":"há {n} d","oneSize":"Tamanho único"}
 };
+if(window.IMP_T)for(const l in IMP_T)Object.assign(D[l],IMP_T[l]);
 const LANGS=["fr","en","de","pt"],LOC={fr:"fr-LU",en:"en-IE",de:"de-LU",pt:"pt-PT"};
 function pickLang(){const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q;try{const s=localStorage.getItem("ss-lang");if(LANGS.includes(s))return s}catch(e){}const n=(navigator.language||"fr").slice(0,2);return LANGS.includes(n)?n:"fr"}
 let lang=pickLang();
@@ -502,13 +506,14 @@ async function route(){
   const [v,arg]=location.hash.slice(1).split("/");
   const key=v||"home";
   if(key!=="item")S.ed=null;
-  document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(key==="item"||key==="labels"?"items":key)));
+  document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(key==="item"||key==="labels"||key==="import"?"items":key)));
   const main=$("#view");
   try{
     if(key==="home")return renderHome(main);
     if(key==="items")return await renderItems(main);
     if(key==="item")return await renderEditor(main,arg);
     if(key==="labels")return await renderLabels(main);
+    if(key==="import")return await renderImport(main);
     if(key==="res")return await renderRes(main);
     if(key==="msg")return await renderMsg(main);
     if(key==="set")return await renderSet(main);
@@ -530,7 +535,7 @@ async function renderHome(m){
     <a class="alert ${s.newMessages?"hot":""}" href="#msg"><b>${s.newMessages}</b><span>${t("o.newMsg")}</span></a>
   </div>
   <div class="minis"><div><b>${s.scans}</b>${t("o.scans")}</div><div><b>${s.reservationsToday}</b>${t("o.today")}</div><div><b>${s.items}</b>${t("o.items")}</div></div>
-  ${!s.items?`<div class="panel cta"><span class="ic">${ico("tag")}</span><div><h2>${t("o.startT")}</h2><p>${t("o.startD")}</p><a class="btn btn-p" href="#item/new">${ico("plus")}${t("o.startB")}</a></div></div>`:""}
+  ${!s.items?`<div class="panel cta"><span class="ic">${ico("tag")}</span><div><h2>${t("o.startT")}</h2><p>${t("o.startD")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-p" href="#item/new">${ico("plus")}${t("o.startB")}</a><a class="btn btn-g" href="#import">${ico("up")}${t("o.importB")}</a></div></div></div>`:""}
   ${push==="off"?`<div class="panel cta"><span class="ic">${ico("bell")}</span><div><h2>${t("o.pushT")}</h2><p>${t("o.pushD")}</p><button class="btn btn-g btn-s" id="pushGo">${t("o.pushB")}</button></div></div>`:""}
   ${s.items?`<div class="panel"><h2>${t("o.low")}</h2>${s.low.length?`<ul class="list">${s.low.map(l=>`<li><a href="#item/${l.id}" style="text-decoration:none"><span>${esc(l.name)}</span><span class="sub">${esc(vlabel(l))}</span></a><span class="tag ${l.qty?"t-low":"t-out"}">${l.qty?t("o.left",{n:l.qty}):t("o.out")}</span></li>`).join("")}</ul>`:`<p class="hint">${t("o.lowNone")}</p>`}</div>
   <div class="panel"><h2>${t("o.top")}</h2>${s.top.length?`<ul class="list">${s.top.map(i=>`<li><span>${esc(i.name)}</span><span class="tag t-mute">${t("i.scans",{n:i.scans})}</span></li>`).join("")}</ul>`:`<p class="hint">${t("o.topNone")}</p>`}</div>`:""}`;
@@ -544,7 +549,7 @@ const imgUrl=i=>`/api/public/image/${i.id}?v=${encodeURIComponent(i.updated_at||
 async function renderItems(m){
   if(!S.items){loading(m);await loadItems()}
   m.innerHTML=`
-  <div class="head"><h1>${t("n.items")}</h1><div class="acts">${S.items.length?`<a class="btn btn-g btn-s" href="#labels">${ico("qr")}${t("i.labels")}</a>`:""}<a class="btn btn-p btn-s" href="#item/new">${ico("plus")}${t("i.add")}</a></div></div>
+  <div class="head"><h1>${t("n.items")}</h1><div class="acts"><a class="btn btn-g btn-s" href="#import">${ico("up")}${t("imp.btn")}</a>${S.items.length?`<a class="btn btn-g btn-s" href="#labels">${ico("qr")}${t("i.labels")}</a>`:""}<a class="btn btn-p btn-s" href="#item/new">${ico("plus")}${t("i.add")}</a></div></div>
   ${S.items.length>4?`<div class="search">${ico("search")}<input class="in" id="q" type="search" placeholder="${esc(t("i.search"))}" value="${esc(S.q)}" aria-label="${esc(t("i.search"))}"></div>`:""}
   <div class="items" id="itemList"></div>`;
   const q=$("#q");if(q)q.oninput=()=>{S.q=q.value;drawItems()};
@@ -552,7 +557,7 @@ async function renderItems(m){
 }
 function drawItems(){
   const box=$("#itemList");if(!box)return;
-  if(!S.items.length){box.innerHTML=`<div class="panel cta"><span class="ic">${ico("tag")}</span><div><h2>${t("o.startT")}</h2><p>${t("o.startD")}</p><a class="btn btn-p" href="#item/new">${ico("plus")}${t("o.startB")}</a></div></div>`;return}
+  if(!S.items.length){box.innerHTML=`<div class="panel cta"><span class="ic">${ico("tag")}</span><div><h2>${t("o.startT")}</h2><p>${t("o.startD")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-p" href="#item/new">${ico("plus")}${t("o.startB")}</a><a class="btn btn-g" href="#import">${ico("up")}${t("o.importB")}</a></div></div></div>`;return}
   const q=S.q.trim().toLowerCase();
   const list=q?S.items.filter(i=>(i.name+" "+i.ref).toLowerCase().includes(q)):S.items;
   if(!list.length){box.innerHTML=`<p class="empty">${esc(t("i.noMatch",{q:S.q}))}</p>`;return}
