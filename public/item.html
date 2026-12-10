@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ScanStock</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5a4a'/%3E%3Cpath d='M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5' fill='%23e39a35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--bg2:#efe9de;--card:#fffdf9;--ink:#15201b;--muted:#5d655f;--line:#e2dbcd;--accent:#1f5a4a;--accent-ink:#fff;--accent-soft:#dde9e3;--warm:#e39a35;--ok:#2d7a4a;--ok-bg:#e2f1e7;--low:#9a5f0e;--low-bg:#fbeed6;--out:#a8382f;--out-bg:#f8e3e0;--r:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#101512;--bg2:#161d19;--card:#1b231f;--ink:#eef1ec;--muted:#a3ada6;--line:#2b3530;--accent:#86c9b0;--accent-ink:#0d1f18;--accent-soft:#1f3229;--warm:#f0b25c;--ok:#7fd29d;--ok-bg:#1b2f22;--low:#e9bb6a;--low-bg:#33280f;--out:#f0958b;--out-bg:#3a1f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea{caret-color:var(--accent)}
+:focus-visible{outline:2.5px solid var(--warm);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{max-width:460px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.shop{display:flex;align-items:center;gap:10px;min-width:0;font-weight:800;font-size:15px}
+.shop span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;letter-spacing:.02em}
+.langs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.langs button{border:0;background:none;color:var(--muted);font-weight:700;font-size:12.5px;min-width:34px;min-height:32px;padding:0 6px;border-radius:99px}
+.langs button.on{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.hero{display:block;width:calc(100% + 32px);margin:-16px -16px 16px;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r) var(--r) 0 0;background:var(--bg2)}
+h1{font-size:23px;font-weight:800;line-height:1.15;letter-spacing:-.015em;margin:0 0 4px}
+.price{font-size:18px;font-weight:700;margin:0}
+.desc{color:var(--muted);font-size:15px;margin:8px 0 0;white-space:pre-line}
+.lbl{font-size:13px;color:var(--muted);font-weight:700;margin:18px 0 8px;display:block}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.color{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;min-height:40px;padding:0 14px 0 8px;font-size:14.5px;font-weight:700}
+.color.nodot{padding-left:14px}
+.color[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.size{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:9px 4px;text-align:center;min-height:58px}
+.size b{display:block;font-size:16.5px;font-weight:800;line-height:1.2}
+.size span{display:block;font-size:11.5px;font-weight:800;margin-top:2px}
+.size.ok span{color:var(--ok)}.size.low span{color:var(--low)}.size.out{background:transparent}.size.out{border-style:dashed}.size.out b{color:var(--muted)}.size.out span{color:var(--out)}
+.size[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.status{display:flex;gap:10px;align-items:flex-start;border-radius:13px;padding:11px 13px;font-size:15px;font-weight:700;margin-top:16px;line-height:1.4}
+.status .ico{margin-top:1px}
+.s-ok{background:var(--ok-bg);color:var(--ok)}.s-low{background:var(--low-bg);color:var(--low)}.s-out{background:var(--out-bg);color:var(--out)}.s-pick{background:var(--bg);color:var(--muted)}
+.upd{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:9px 0 0;font-weight:600}
+.live{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;min-height:52px;padding:0 18px;font-size:16px;font-weight:800;margin-top:10px;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-weight:700}
+.info{list-style:none;margin:0;padding:0}
+.info li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.info li:first-child{border-top:0;padding-top:0}
+.info li:last-child{padding-bottom:0}
+.info .ico{color:var(--muted);margin-top:2px}
+.info b{display:block;font-size:12.5px;color:var(--muted)}
+.info a{font-weight:700}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:700;padding:0;min-height:36px;margin-bottom:6px}
+.sum{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sum img,.sum .ph{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--bg2);flex:none}
+.sum b{display:block;font-size:16px}
+.sum span{font-size:14px;color:var(--muted);font-weight:600}
+h2{font-size:20px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.muted{color:var(--muted);font-size:14.5px;margin:0}
+label.f{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:14px 0 5px}
+.in{width:100%;font:500 16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px}
+.in:focus{outline:none;border-color:var(--accent)}
+textarea.in{min-height:96px;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted);margin:5px 0 0}
+.err{color:var(--out);font-size:14px;font-weight:700;margin:10px 0 0}
+.err:empty{display:none}
+.done{text-align:center}
+.check{width:60px;height:60px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:6px auto 12px}
+.check .ico{width:30px;height:30px;stroke-width:2.4}
+.code{font-size:34px;font-weight:800;letter-spacing:5px;background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px;margin:16px 0 10px;font-variant-numeric:tabular-nums}
+.mine{display:flex;gap:10px;align-items:center;background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:14px;font-weight:700}
+.mine b{letter-spacing:2px}
+.bub{border-radius:16px;padding:10px 13px;font-size:15px;margin:8px 0;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{background:var(--accent);color:var(--accent-ink);margin-left:auto;border-bottom-right-radius:5px}
+.them{background:var(--bg);border-bottom-left-radius:5px}
+.them small{display:block;font-size:11.5px;font-weight:800;color:var(--accent);margin-bottom:1px}
+.wait{font-size:13px;color:var(--muted);margin:6px 0 0}
+.foot{display:flex;justify-content:center;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:18px;text-decoration:none}
+.center{text-align:center;padding:60px 10px}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.2M12 16.2v.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 5 5.1a1.5 1.5 0 0 1 1.5-1.6z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.2a1 1 0 0 1-1 .8h-9a1 1 0 0 1-1-.8z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5H6a2 2 0 0 1-2-2z"/></symbol>
+</svg>
+<div class="app" id="app"><div class="center"><span class="spin"></span></div></div>
+<script>
+"use strict";
+const D={
+en:{"nf.t":"This item isn't available","nf.d":"The shop may have removed it. Ask inside the shop.","colour":"Colour","size":"Size","pick":"Pick a size to see if it's in stock.",
+"st.ok":"In stock","st.low":"{n} left","st.out":"Sold out","msg.ok":"{v} is in stock. Reserve it and pick it up when it suits you.","msg.low":"Only {n} left in {v}. Reserve it before it's gone.","msg.out":"{v} is sold out right now. Ask the shop if more is coming.",
+"upd":"Stock updated {ago}","res.b":"Reserve to pick up","ask.b":"Ask the shop a question","res.t":"Reserve","res.d":"The shop holds it for {h} hours. You pay in the shop, no card needed.","res.name":"Your name","res.phone":"Phone number","res.go":"Reserve","back":"Back",
+"done.t":"Reserved!","done.d":"Show this code at the counter.","done.until":"Held until {t}","mine":"You reserved {v}. Code","ask.t":"Ask the shop","ask.ph":"e.g. Do you have it in another colour?","ask.name":"Your name","ask.contact":"Phone or email","ask.opt":"optional","ask.hint":"The answer also appears on this page.","ask.go":"Send",
+"chat.t":"Your questions","chat.wait":"The shop will answer here. You can close this page and scan again later.",
+"err.invalid":"Please fill in your name and phone number.","err.invalidAsk":"Write your question first.","err.server_error":"Something went wrong. Please try again.","err.net":"No connection. Check your internet and try again.","err.sold_out":"It just sold out. Pick another size.","err.not_found":"This item isn't available any more.",
+"addr":"Address","hours":"Opening hours","call":"Phone","oneSize":"One size","by":"Live stock by ScanStock",
+"ago.now":"just now","ago.m":"{n} min ago","ago.h":"{n} h ago","ago.d":"{n} d ago"},
+fr:{"nf.t":"Cet article n'est pas disponible","nf.d":"La boutique l'a peut-être retiré. Demandez à l'intérieur.","colour":"Couleur","size":"Taille","pick":"Choisissez une taille pour voir si elle est en stock.",
+"st.ok":"En stock","st.low":"Reste {n}","st.out":"Épuisé","msg.ok":"{v} est en stock. Réservez et passez le retirer quand vous voulez.","msg.low":"Plus que {n} en {v}. Réservez avant qu'il ne parte.","msg.out":"{v} est épuisé pour le moment. Demandez à la boutique s'il en revient.",
+"upd":"Stock mis à jour {ago}","res.b":"Réserver pour retirer en boutique","ask.b":"Poser une question à la boutique","res.t":"Réserver","res.d":"La boutique le garde {h} heures. Vous payez sur place, sans carte.","res.name":"Votre nom","res.phone":"Numéro de téléphone","res.go":"Réserver","back":"Retour",
+"done.t":"C'est réservé !","done.d":"Montrez ce code à la caisse.","done.until":"Réservé jusqu'à {t}","mine":"Vous avez réservé {v}. Code","ask.t":"Poser une question","ask.ph":"ex. L'avez-vous dans une autre couleur ?","ask.name":"Votre nom","ask.contact":"Téléphone ou e-mail","ask.opt":"facultatif","ask.hint":"La réponse s'affiche aussi sur cette page.","ask.go":"Envoyer",
+"chat.t":"Vos questions","chat.wait":"La boutique répondra ici. Vous pouvez fermer cette page et scanner à nouveau plus tard.",
+"err.invalid":"Indiquez votre nom et votre numéro de téléphone.","err.invalidAsk":"Écrivez d'abord votre question.","err.server_error":"Une erreur s'est produite. Réessayez.","err.net":"Pas de connexion. Vérifiez internet et réessayez.","err.sold_out":"Il vient d'être épuisé. Choisissez une autre taille.","err.not_found":"Cet article n'est plus disponible.",
+"addr":"Adresse","hours":"Horaires","call":"Téléphone","oneSize":"Taille unique","by":"Stock en direct par ScanStock",
+"ago.now":"à l'instant","ago.m":"il y a {n} min","ago.h":"il y a {n} h","ago.d":"il y a {n} j"},
+de:{"nf.t":"Dieser Artikel ist nicht verfügbar","nf.d":"Das Geschäft hat ihn vielleicht entfernt. Fragen Sie im Laden nach.","colour":"Farbe","size":"Größe","pick":"Wählen Sie eine Größe, um den Bestand zu sehen.",
+"st.ok":"Auf Lager","st.low":"Nur noch {n}","st.out":"Ausverkauft","msg.ok":"{v} ist auf Lager. Reservieren und abholen, wann es Ihnen passt.","msg.low":"Nur noch {n} in {v}. Reservieren Sie, bevor es weg ist.","msg.out":"{v} ist gerade ausverkauft. Fragen Sie das Geschäft, ob Nachschub kommt.",
+"upd":"Bestand aktualisiert {ago}","res.b":"Zur Abholung reservieren","ask.b":"Dem Geschäft eine Frage stellen","res.t":"Reservieren","res.d":"Das Geschäft hält es {h} Stunden für Sie. Sie zahlen vor Ort, keine Karte nötig.","res.name":"Ihr Name","res.phone":"Telefonnummer","res.go":"Reservieren","back":"Zurück",
+"done.t":"Reserviert!","done.d":"Zeigen Sie diesen Code an der Kasse.","done.until":"Reserviert bis {t}","mine":"Sie haben {v} reserviert. Code","ask.t":"Frage stellen","ask.ph":"z. B. Gibt es das in einer anderen Farbe?","ask.name":"Ihr Name","ask.contact":"Telefon oder E-Mail","ask.opt":"optional","ask.hint":"Die Antwort erscheint auch auf dieser Seite.","ask.go":"Senden",
+"chat.t":"Ihre Fragen","chat.wait":"Das Geschäft antwortet hier. Sie können die Seite schließen und später erneut scannen.",
+"err.invalid":"Bitte Name und Telefonnummer angeben.","err.invalidAsk":"Schreiben Sie zuerst Ihre Frage.","err.server_error":"Etwas ist schiefgelaufen. Bitte erneut versuchen.","err.net":"Keine Verbindung. Prüfen Sie das Internet und versuchen Sie es erneut.","err.sold_out":"Gerade ausverkauft. Wählen Sie eine andere Größe.","err.not_found":"Dieser Artikel ist nicht mehr verfügbar.",
+"addr":"Adresse","hours":"Öffnungszeiten","call":"Telefon","oneSize":"Einheitsgröße","by":"Live-Bestand von ScanStock",
+"ago.now":"gerade eben","ago.m":"vor {n} Min.","ago.h":"vor {n} Std.","ago.d":"vor {n} T."},
+pt:{"nf.t":"Este artigo não está disponível","nf.d":"A loja pode tê-lo retirado. Pergunte lá dentro.","colour":"Cor","size":"Tamanho","pick":"Escolha um tamanho para ver se há em stock.",
+"st.ok":"Em stock","st.low":"Só {n}","st.out":"Esgotado","msg.ok":"{v} está em stock. Reserve e levante quando lhe der jeito.","msg.low":"Só há {n} em {v}. Reserve antes que acabe.","msg.out":"{v} está esgotado de momento. Pergunte à loja se vai chegar mais.",
+"upd":"Stock atualizado {ago}","res.b":"Reservar para levantar","ask.b":"Fazer uma pergunta à loja","res.t":"Reservar","res.d":"A loja guarda-o durante {h} horas. Paga na loja, sem cartão.","res.name":"O seu nome","res.phone":"Número de telefone","res.go":"Reservar","back":"Voltar",
+"done.t":"Reservado!","done.d":"Mostre este código ao balcão.","done.until":"Reservado até {t}","mine":"Reservou {v}. Código","ask.t":"Fazer uma pergunta","ask.ph":"ex. Tem noutra cor?","ask.name":"O seu nome","ask.contact":"Telefone ou e-mail","ask.opt":"opcional","ask.hint":"A resposta também aparece nesta página.","ask.go":"Enviar",
+"chat.t":"As suas perguntas","chat.wait":"A loja responde aqui. Pode fechar esta página e digitalizar de novo mais tarde.",
+"err.invalid":"Indique o seu nome e número de telefone.","err.invalidAsk":"Escreva primeiro a sua pergunta.","err.server_error":"Algo correu mal. Tente novamente.","err.net":"Sem ligação. Verifique a internet e tente novamente.","err.sold_out":"Acabou de esgotar. Escolha outro tamanho.","err.not_found":"Este artigo já não está disponível.",
+"addr":"Morada","hours":"Horário","call":"Telefone","oneSize":"Tamanho único","by":"Stock em direto por ScanStock",
+"ago.now":"agora mesmo","ago.m":"há {n} min","ago.h":"há {n} h","ago.d":"há {n} d"}
+};
+const LANGS=["fr","en","de","pt"],LOC={fr:"fr-LU",en:"en-IE",de:"de-LU",pt:"pt-PT"};
+function pickLang(){const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q;try{const s=localStorage.getItem("ss-lang");if(LANGS.includes(s))return s}catch(e){}const n=(navigator.language||"fr").slice(0,2);return LANGS.includes(n)?n:"fr"}
+let lang=pickLang();
+const t=(k,v)=>{let s=D[lang][k]||D.en[k]||k;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const money=c=>new Intl.NumberFormat(LOC[lang],{style:"currency",currency:"EUR"}).format(c/100);
+const when=iso=>new Intl.DateTimeFormat(LOC[lang],{weekday:"long",hour:"2-digit",minute:"2-digit"}).format(new Date(iso));
+function ago(iso){const m=Math.round((Date.now()-new Date(iso))/6e4);if(m<1)return t("ago.now");if(m<60)return t("ago.m",{n:m});const h=Math.round(m/60);if(h<24)return t("ago.h",{n:h});return t("ago.d",{n:Math.round(h/24)})}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const COLORS={black:"#1d1d1d",noir:"#1d1d1d",schwarz:"#1d1d1d",preto:"#1d1d1d",white:"#f7f5f0",blanc:"#f7f5f0","weiß":"#f7f5f0",weiss:"#f7f5f0",branco:"#f7f5f0",navy:"#22304f",marine:"#22304f","azul-marinho":"#22304f",blue:"#3a62b5",bleu:"#3a62b5",blau:"#3a62b5",azul:"#3a62b5",red:"#b8322b",rouge:"#b8322b",rot:"#b8322b",vermelho:"#b8322b",green:"#3f7a4f",vert:"#3f7a4f","grün":"#3f7a4f",verde:"#3f7a4f",camel:"#c19a6b",beige:"#e1d3b8",grey:"#8d8f8e",gray:"#8d8f8e",gris:"#8d8f8e",grau:"#8d8f8e",cinzento:"#8d8f8e",cinza:"#8d8f8e",brown:"#6b4a33",marron:"#6b4a33",braun:"#6b4a33",castanho:"#6b4a33",pink:"#e7a1b5",rose:"#e7a1b5",rosa:"#e7a1b5",yellow:"#e8c33c",jaune:"#e8c33c",gelb:"#e8c33c",amarelo:"#e8c33c",orange:"#e07b39",laranja:"#e07b39",purple:"#6d4a8f",violet:"#6d4a8f",lila:"#9b7cc0",roxo:"#6d4a8f",bordeaux:"#6b1f2e",burgundy:"#6b1f2e",khaki:"#8a8455",kaki:"#8a8455",cream:"#efe6d2","crème":"#efe6d2",creme:"#efe6d2",ecru:"#efe6d2","écru":"#efe6d2",gold:"#c9a447","doré":"#c9a447",silver:"#c6c9cc","argenté":"#c6c9cc"};
+const dotFor=c=>COLORS[String(c).trim().toLowerCase()];
+
+const id=(location.pathname.match(/\/i\/([a-z0-9]+)/)||[])[1]||new URLSearchParams(location.search).get("id");
+const noscan=new URLSearchParams(location.search).has("noscan");
+const S={data:null,color:null,size:null,view:"main",done:null,err:""};
+const $app=document.getElementById("app");
+
+async function api(path,o={}){
+  let r;try{r=await fetch("/api/public/"+path,{method:o.method||"GET",headers:o.body?{"Content-Type":"application/json"}:{},body:o.body?JSON.stringify(o.body):undefined})}catch(e){throw {code:"net"}}
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw {code:d.error||"server_error",status:r.status};return d;
+}
+async function load(count){
+  try{S.data=await api("item/"+encodeURIComponent(id)+(count&&!noscan?"":"?noscan=1"))}
+  catch(e){if(e.status===404){S.data=null;S.view="nf"}else if(!S.data){S.view="err";S.err=e.code}}
+  const it=S.data&&S.data.item;
+  if(it){const cs=colors();if(cs.length&&!cs.includes(S.color))S.color=cs.find(c=>it.variants.some(v=>v.color===c&&v.qty>0))||cs[0];
+    const ss=sizes();if(ss.length===1)S.size=ss[0]}
+  render();
+}
+const colors=()=>[...new Set(S.data.item.variants.map(v=>v.color).filter(Boolean))];
+const sizes=()=>[...new Set(S.data.item.variants.map(v=>v.size).filter(Boolean))];
+function chosen(){const it=S.data.item,cs=colors(),ss=sizes();
+  if(ss.length&&!S.size)return null;
+  return it.variants.find(v=>(!cs.length||v.color===S.color)&&(!ss.length||v.size===S.size))||null}
+const label=v=>[v.color,v.size].filter(Boolean).join(" · ")||t("oneSize");
+const state=q=>q<=0?"out":q<=2?"low":"ok";
+
+function langs(){return `<div class="langs">${LANGS.map(l=>`<button type="button" data-l="${l}" class="${l===lang?"on":""}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("")}</div>`}
+function bar(){const n=S.data?S.data.shop.name:"";const ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"S";
+  return `<div class="bar"><div class="shop">${n?`<span class="mono" aria-hidden="true">${esc(ini)}</span><span>${esc(n)}</span>`:""}</div>${langs()}</div>`}
+const foot=`<a class="foot" href="/?lang=${lang}"><svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="var(--warm)"/></svg>${"{by}"}</a>`;
+const img=it=>it.has_image?`/api/public/image/${it.id}?v=${encodeURIComponent(it.updated_at)}`:"";
+
+function render(){
+  document.documentElement.lang=lang;
+  const F=foot.replace("{by}",t("by"));
+  if(S.view==="nf"||S.view==="err"){document.title="ScanStock";$app.innerHTML=`${bar()}<div class="card center" style="padding:40px 20px"><h2>${t(S.view==="nf"?"nf.t":"err."+(S.err||"server_error"))}</h2><p class="muted">${S.view==="nf"?t("nf.d"):""}</p></div>${F}`;return}
+  const {item:it,shop}=S.data;document.title=it.name+" · "+shop.name;
+  if(S.view==="reserve")return renderReserve(it,shop,F);
+  if(S.view==="done")return renderDone(it,shop,F);
+  if(S.view==="ask")return renderAsk(it,shop,F);
+  const cs=colors(),ss=sizes(),v=chosen();
+  const inColor=ss.map(s=>it.variants.find(x=>(!cs.length||x.color===S.color)&&x.size===s)).filter(Boolean);
+  let st;
+  if(ss.length&&!v)st=`<div class="status s-pick">${ico("tap")}<span>${t("pick")}</span></div>`;
+  else if(v){const k=state(v.qty),txt=t("msg."+k,{v:esc(label(v)),n:v.qty});st=`<div class="status s-${k}">${ico(k==="ok"?"check":k==="low"?"alert":"x")}<span>${txt}</span></div>`}
+  const mine=store.get("ss-res-"+it.id);const showMine=mine&&new Date(mine.until)>new Date();
+  const thread=store.get("ss-thread-"+it.id);
+  $app.innerHTML=`${bar()}
+  ${showMine?`<div class="mine">${ico("bag")}<span>${esc(t("mine",{v:mine.label}))} <b>${esc(mine.code)}</b></span></div>`:""}
+  <div class="card">
+    ${img(it)?`<img class="hero" src="${img(it)}" alt="${esc(it.name)}">`:""}
+    <h1>${esc(it.name)}</h1>
+    ${it.price_cents?`<p class="price">${money(it.price_cents)}</p>`:""}
+    ${it.description?`<p class="desc">${esc(it.description)}</p>`:""}
+    ${cs.length?`<span class="lbl">${t("colour")}${cs.length>1?"":""}</span><div class="colors">${cs.map(c=>{const d=dotFor(c);return `<button type="button" class="color ${d?"":"nodot"}" data-c="${esc(c)}" aria-pressed="${c===S.color}">${d?`<span class="dot" style="background:${d}"></span>`:""}${esc(c)}</button>`}).join("")}</div>`:""}
+    ${ss.length?`<span class="lbl">${t("size")}</span><div class="sizes">${inColor.map(x=>{const k=state(x.qty);return `<button type="button" class="size ${k}" data-s="${esc(x.size)}" aria-pressed="${x.size===S.size}"><b>${esc(x.size)}</b><span>${k==="ok"?t("st.ok"):k==="low"?t("st.low",{n:x.qty}):t("st.out")}</span></button>`}).join("")}</div>`:""}
+    ${st||""}
+    <p class="upd"><span class="live" aria-hidden="true"></span>${t("upd",{ago:ago(it.updated_at)})}</p>
+    <button class="btn primary" id="goRes" ${v&&v.qty>0?"":"disabled"}>${ico("bag")}${t("res.b")}</button>
+    <button class="btn ghost" id="goAsk">${ico("chat")}${t("ask.b")}</button>
+  </div>
+  ${thread&&thread.length?`<div class="card" id="chat"><h2 style="font-size:17px">${t("chat.t")}</h2><div id="msgs"></div></div>`:""}
+  ${shop.address||shop.hours||shop.phone?`<div class="card"><ul class="info">
+    ${shop.address?`<li>${ico("pin")}<span><b>${t("addr")}</b><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name+" "+shop.address)}" target="_blank" rel="noopener">${esc(shop.address)}</a></span></li>`:""}
+    ${shop.hours?`<li>${ico("clock")}<span><b>${t("hours")}</b>${esc(shop.hours)}</span></li>`:""}
+    ${shop.phone?`<li>${ico("phone")}<span><b>${t("call")}</b><a href="tel:${esc(shop.phone.replace(/[^\d+]/g,""))}">${esc(shop.phone)}</a></span></li>`:""}
+  </ul></div>`:""}
+  ${F}`;
+  $app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.color=b.dataset.c;render()});
+  $app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.size=b.dataset.s;render()});
+  document.getElementById("goRes").onclick=()=>{S.view="reserve";S.err="";render();window.scrollTo(0,0)};
+  document.getElementById("goAsk").onclick=()=>{S.view="ask";S.err="";render();window.scrollTo(0,0)};
+  if(thread&&thread.length)drawThread(thread);
+}
+function summary(it,v){return `<div class="sum">${img(it)?`<img src="${img(it)}" alt="">`:`<span class="ph"></span>`}<div><b>${esc(it.name)}</b><span>${v?esc(label(v))+" · ":""}${it.price_cents?money(it.price_cents):""}</span></div></div>`}
+function renderReserve(it,shop,F){
+  const v=chosen();if(!v){S.view="main";return render()}
+  const saved=store.get("ss-me")||{};
+  $app.innerHTML=`${bar()}<div class="card">
+    <button class="back" id="bk">${ico("left")}${t("back")}</button>
+    ${summary(it,v)}
+    <h2 style="margin-top:14px">${t("res.t")}</h2><p class="muted">${t("res.d",{h:shop.hold_hours||4})}</p>
+    <form id="f" novalidate>
+      <label class="f" for="n">${t("res.name")}</label><input class="in" id="n" autocomplete="name" maxlength="80" value="${esc(saved.name||"")}">
+      <label class="f" for="p">${t("res.phone")}</label><input class="in" id="p" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" value="${esc(saved.phone||"")}">
+      <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <p class="err" id="er" role="alert">${S.err?esc(t("err."+S.err)):""}</p>
+      <button class="btn primary" id="sb">${t("res.go")}</button>
+    </form></div>${F}`;
+  document.getElementById("bk").onclick=()=>{S.view="main";render()};
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const name=document.getElementById("n").value.trim(),phone=document.getElementById("p").value.trim(),er=document.getElementById("er"),sb=document.getElementById("sb");
+    if(!name||phone.replace(/\D/g,"").length<6){er.textContent=t("err.invalid");return}
+    sb.disabled=true;er.textContent="";
+    try{const r=await api("reserve",{method:"POST",body:{itemId:it.id,variantId:v.id,name,phone,website:document.getElementById("hp").value}});
+      store.set("ss-me",{...(store.get("ss-me")||{}),name,phone});
+      S.done={code:r.code,until:r.hold_until,label:label(v)};store.set("ss-res-"+it.id,S.done);v.qty=Math.max(0,v.qty-1);S.view="done";render();window.scrollTo(0,0)}
+    catch(x){sb.disabled=false;er.textContent=t("err."+x.code)||t("err.server_error");if(x.code==="sold_out"){v.qty=0;setTimeout(()=>{S.view="main";render()},1800)}}};
+}
+function renderDone(it,shop,F){
+  const d=S.done;
+  $app.innerHTML=`${bar()}<div class="card done">
+    <div class="check">${ico("check")}</div>
+    <h2>${t("done.t")}</h2><p class="muted">${esc(it.name)} · ${esc(d.label)}</p>
+    <div class="code">${esc(d.code)}</div>
+    <p class="muted">${t("done.d")}</p>
+    <p class="muted" style="font-weight:700;margin-top:6px">${t("done.until",{t:when(d.until)})}</p>
+    <button class="btn ghost" id="bk">${t("back")}</button>
+  </div>
+  ${shop.address?`<div class="card"><ul class="info"><li>${ico("pin")}<span><b>${t("addr")}</b><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name+" "+shop.address)}" target="_blank" rel="noopener">${esc(shop.address)}</a></span></li>${shop.hours?`<li>${ico("clock")}<span><b>${t("hours")}</b>${esc(shop.hours)}</span></li>`:""}</ul></div>`:""}${F}`;
+  document.getElementById("bk").onclick=()=>{S.view="main";render()};
+}
+function renderAsk(it,shop,F){
+  const saved=store.get("ss-me")||{};const v=chosen();
+  $app.innerHTML=`${bar()}<div class="card">
+    <button class="back" id="bk">${ico("left")}${t("back")}</button>
+    ${summary(it,v)}
+    <h2 style="margin-top:14px">${t("ask.t")}</h2>
+    <form id="f" novalidate>
+      <label class="f" for="q" style="position:absolute;left:-9999px">${t("ask.t")}</label>
+      <textarea class="in" id="q" maxlength="1000" placeholder="${esc(t("ask.ph"))}" style="margin-top:12px"></textarea>
+      <label class="f" for="n">${t("ask.name")} <span style="font-weight:600">· ${t("ask.opt")}</span></label><input class="in" id="n" autocomplete="name" maxlength="80" value="${esc(saved.name||"")}">
+      <label class="f" for="c">${t("ask.contact")} <span style="font-weight:600">· ${t("ask.opt")}</span></label><input class="in" id="c" autocomplete="tel" maxlength="120" value="${esc(saved.phone||"")}">
+      <p class="hint">${t("ask.hint")}</p>
+      <input type="text" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <p class="err" id="er" role="alert"></p>
+      <button class="btn primary" id="sb">${t("ask.go")}</button>
+    </form></div>${F}`;
+  document.getElementById("bk").onclick=()=>{S.view="main";render()};
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const q=document.getElementById("q").value.trim(),er=document.getElementById("er"),sb=document.getElementById("sb");
+    if(!q){er.textContent=t("err.invalidAsk");return}
+    const body=(v?label(v)+" — ":"")+q;
+    sb.disabled=true;er.textContent="";
+    try{const prev=store.get("ss-thread-"+it.id);const r=await api("ask",{method:"POST",body:{itemId:it.id,body,name:document.getElementById("n").value.trim(),contact:document.getElementById("c").value.trim(),thread:prev&&prev[0]||undefined,website:document.getElementById("hp").value}});
+      store.set("ss-thread-"+it.id,[r.thread]);S.view="main";render();const c=document.getElementById("chat");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})}
+    catch(x){sb.disabled=false;er.textContent=t("err."+x.code)}};
+}
+async function drawThread(th){
+  const box=document.getElementById("msgs");if(!box)return;
+  try{const {messages}=await api("thread/"+th[0]);
+    const b=document.getElementById("msgs");if(!b)return;
+    b.innerHTML=messages.map(m=>`<div class="bub me">${esc(m.body)}</div>${m.reply?`<div class="bub them"><small>${esc(S.data.shop.name)}</small>${esc(m.reply)}</div>`:""}`).join("")+(messages.some(m=>!m.reply)?`<p class="wait">${t("chat.wait")}</p>`:"");
+  }catch(e){}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("ss-lang",lang)}catch(_){}render()});
+setInterval(()=>{if(!document.hidden&&S.view==="main"&&S.data)load(false)},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.view==="main"&&S.data)load(false)});
+if(!id){S.view="nf";render()}else load(true);
+</script>
+</body>
+</html>

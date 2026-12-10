@@ -5,3 +5,12 @@ compatibility_date = "2026-12-01"
 [[kv_namespaces]]
 binding = "SIGNUPS"
 id = "eae10d63495d4a3ca3add799ade6aef1"
+
+[[kv_namespaces]]
+binding = "IMAGES"
+id = "12d6a5055876492c9a053c87e6d933dc"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scanstock-db"
+database_id = "d97dd689-3e47-42cc-b855-7d0d091b3266"

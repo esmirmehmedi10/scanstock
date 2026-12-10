@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ScanStock · Admin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f5a4a">
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5a4a'/%3E%3Cpath d='M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5' fill='%23e39a35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--bg2:#efe9de;--card:#fffdf9;--ink:#15201b;--muted:#5d655f;--line:#e2dbcd;--accent:#1f5a4a;--accent-ink:#fff;--accent-soft:#dde9e3;--warm:#e39a35;--warm-ink:#1b1307;--ok:#2d7a4a;--ok-bg:#e2f1e7;--low:#9a5f0e;--low-bg:#fbeed6;--out:#a8382f;--out-bg:#f8e3e0;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#101512;--bg2:#161d19;--card:#1b231f;--ink:#eef1ec;--muted:#a3ada6;--line:#2b3530;--accent:#86c9b0;--accent-ink:#0d1f18;--accent-soft:#1f3229;--warm:#f0b25c;--ok:#7fd29d;--ok-bg:#1b2f22;--low:#e9bb6a;--low-bg:#33280f;--out:#f0958b;--out-bg:#3a1f1c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.015em}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea,select{caret-color:var(--accent);accent-color:var(--accent)}
+:focus-visible{outline:2.5px solid var(--warm);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* buttons & fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .12s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-p{background:var(--accent);color:var(--accent-ink)}
+.btn-g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-g:hover{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.btn-d{background:transparent;color:var(--out);box-shadow:inset 0 0 0 1.5px var(--out-bg)}
+.btn-s{min-height:38px;padding:0 14px;font-size:14px}
+.btn-w{width:100%}
+.lbl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px}
+.lbl small{font-weight:600;opacity:.8}
+.in{width:100%;font:500 16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
+.in:focus{outline:none;border-color:var(--accent)}
+textarea.in{min-height:84px;resize:vertical;line-height:1.45}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.err{color:var(--out);font-size:14px;font-weight:600;margin:10px 0 0}
+.err:empty{display:none}
+
+/* language switch */
+.langs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.langs button{border:0;background:none;color:var(--muted);font-weight:700;font-size:12.5px;min-width:34px;min-height:32px;padding:0 6px;border-radius:99px}
+.langs button.on{background:var(--ink);color:var(--bg)}
+
+/* auth */
+.auth{min-height:100dvh;display:grid;place-items:center;padding:24px 18px}
+.auth-box{width:100%;max-width:400px}
+.auth-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.auth h1{font-size:28px;font-weight:800;margin-bottom:6px}
+.auth .sub{color:var(--muted);margin:0 0 22px}
+.seg{display:flex;background:var(--bg2);border-radius:99px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;min-height:38px;border-radius:99px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.auth form .btn{margin-top:20px}
+
+/* app shell */
+.shell{display:grid;grid-template-columns:1fr;min-height:100dvh}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .shopname{font-size:13px;color:var(--muted);font-weight:600;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .who{display:flex;flex-direction:column;line-height:1.15}
+main{padding:18px 16px 110px;max-width:800px;width:100%;margin:0 auto}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:11px;font-weight:700;color:var(--muted);text-decoration:none;min-height:58px}
+.nav a.on{color:var(--accent)}
+.nav a.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2.5px;border-radius:0 0 3px 3px;background:var(--accent)}
+.nav .count{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warm);color:var(--warm-ink);font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.nav .out{display:none}
+@media (min-width:880px){
+  .shell{grid-template-columns:232px 1fr}
+  .top{grid-column:1/-1}
+  .nav{position:sticky;top:61px;height:calc(100dvh - 61px);display:flex;flex-direction:column;gap:2px;padding:18px 12px;border-top:0;border-right:1px solid var(--line);background:transparent}
+  .nav a{flex-direction:row;gap:12px;padding:0 14px;min-height:44px;font-size:15px;border-radius:12px}
+  .nav a:hover{background:var(--bg2);color:var(--ink)}
+  .nav a.on{background:var(--accent-soft);color:var(--accent)}
+  .nav a.on::before{display:none}
+  .nav .count{position:static;margin-left:auto}
+  .nav .out{display:flex;margin-top:auto}
+  main{padding:30px 32px 60px;margin:0}
+}
+
+/* page heads */
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.head h1{font-size:25px;font-weight:800}
+.head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;margin-bottom:10px;min-height:34px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.panel h2{font-size:16px;font-weight:800;margin-bottom:4px}
+.panel>.hint:first-of-type{margin-top:0}
+.empty{text-align:center;color:var(--muted);padding:34px 16px;font-weight:600}
+
+/* overview */
+.alerts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.alert{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.alert b{display:block;font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.alert span{font-size:13.5px;font-weight:700;color:var(--muted)}
+.alert.hot{background:var(--warm);border-color:var(--warm);color:var(--warm-ink)}
+.alert.hot span{color:var(--warm-ink);opacity:.85}
+.minis{display:flex;gap:22px;padding:4px 4px 18px;flex-wrap:wrap}
+.minis div{font-size:13.5px;color:var(--muted);font-weight:600}
+.minis b{color:var(--ink);font-size:17px;font-weight:800;margin-right:5px;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:6px 0 0;padding:0}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600}
+.list li:first-child{border-top:0}
+.list .sub{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.tag{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.t-ok{background:var(--ok-bg);color:var(--ok)}.t-low{background:var(--low-bg);color:var(--low)}.t-out{background:var(--out-bg);color:var(--out)}.t-mute{background:var(--bg2);color:var(--muted)}.t-new{background:var(--warm);color:var(--warm-ink)}
+.cta{display:flex;gap:14px;align-items:flex-start}
+.cta .ic{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.cta p{margin:2px 0 12px;color:var(--muted);font-size:14.5px}
+
+/* items */
+.search{position:relative;margin-bottom:12px}
+.search .ico{position:absolute;left:13px;top:12px;color:var(--muted);width:20px;height:20px}
+.search .in{padding-left:42px}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.item-row{display:flex;align-items:center;gap:12px;padding:10px 12px;width:100%;border:0;background:none;text-align:left}
+.thumb{width:56px;height:56px;border-radius:12px;background:var(--bg2);flex:none;object-fit:cover;display:grid;place-items:center;color:var(--muted)}
+.item-row .meta{flex:1;min-width:0}
+.item-row .nm{font-weight:800;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-row .ln{font-size:13px;color:var(--muted);font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.chev{color:var(--muted);transition:transform .2s}
+.item.open .chev{transform:rotate(180deg)}
+.quick{padding:2px 12px 12px;border-top:1px solid var(--line)}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:700}
+.vrow:first-child{border-top:0}
+.vrow .vl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;color:var(--ink)}
+.step button:active{background:var(--bg2)}
+.step .ico{width:18px;height:18px;stroke-width:2.4}
+.step output,.step input{width:46px;text-align:center;font:800 16px Manrope,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.step input{border:1.5px solid var(--line);background:var(--card);border-radius:10px;height:40px;padding:0;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.step input:focus{outline:none;border-color:var(--accent)}
+.quick .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.zero{color:var(--out)}
+
+/* editor */
+.photo{display:flex;align-items:center;gap:14px}
+.photo .big{width:96px;height:96px;border-radius:14px;background:var(--bg2);object-fit:cover;display:grid;place-items:center;color:var(--muted);flex:none}
+.photo .acts{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--accent-soft);color:var(--accent);border:0;border-radius:99px;padding:0 6px 0 12px;font-weight:700;font-size:14px;min-height:34px}
+.chip .ico{width:16px;height:16px;stroke-width:2.2}
+.adder{display:flex;gap:8px}
+.adder .in{flex:1}
+.presets{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.presets button{border:1.5px dashed var(--line);background:none;border-radius:99px;min-height:32px;padding:0 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.grp{margin-top:6px}
+.grp h3{font-size:14px;font-weight:800;margin:12px 0 2px;display:flex;align-items:center;gap:8px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-weight:700;font-size:15px}
+.tog{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .15s;margin:0}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.tog:checked{background:var(--accent)}
+.tog:checked::after{transform:translateX(20px)}
+.savebar{position:sticky;bottom:72px;display:flex;gap:10px;padding:12px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}
+.savebar .btn-p{flex:1}
+@media (min-width:880px){.savebar{bottom:0}}
+
+/* labels */
+.pick{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:700}
+.pick:first-child{border-top:0}
+.pick input{width:22px;height:22px;flex:none}
+#print{display:none}
+
+/* reservations & messages */
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card.dim{opacity:.72}
+.card .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card .nm{font-weight:800;font-size:15.5px}
+.card .sub{font-size:13px;color:var(--muted);font-weight:600}
+.code{display:inline-block;font-weight:800;letter-spacing:2px;font-size:18px;background:var(--bg);border:1.5px dashed var(--line);border-radius:10px;padding:2px 10px;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.who{font-weight:700;font-size:14.5px;margin-top:8px}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.q{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.a{background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.a small{display:block;font-size:12px;font-weight:800;color:var(--accent);margin-bottom:2px}
+
+/* settings */
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+.opt .tx{flex:1;min-width:0}
+.opt .tx b{display:block;font-size:15px}
+.opt .tx span{display:block;font-size:13.5px;color:var(--muted)}
+.opt .note{display:block;margin-top:6px;font-size:13px;color:var(--low);background:var(--low-bg);border-radius:10px;padding:7px 10px}
+.on-tag{font-size:12px;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.tills{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.tills label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;min-height:46px;font-weight:700;font-size:14.5px;cursor:pointer}
+.tills label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.tills input{width:18px;height:18px;margin:0}
+.soon{font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;border-radius:16px;padding:11px 18px;z-index:50;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--out);color:#fff}
+@media (min-width:880px){.toast{bottom:28px}}
+.loading{padding:50px 0;text-align:center;color:var(--muted)}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* print */
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff}
+  body>*:not(#print){display:none!important}
+  #print{display:grid!important;grid-template-columns:1fr 1fr;gap:0;color:#111;font-family:Manrope,Arial,sans-serif}
+  .lab{border:1px dashed #bbb;height:64mm;padding:5mm;display:flex;gap:4mm;align-items:center;break-inside:avoid}
+  .lab .qr{width:46mm;height:46mm;flex:none}
+  .lab .qr svg{width:100%;height:100%}
+  .lab .tx{display:flex;flex-direction:column;gap:2mm;min-width:0}
+  .lab .shop{font-size:8.5pt;color:#555;font-weight:700}
+  .lab .nm{font-size:13pt;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+  .lab .pr{font-size:11pt;font-weight:700}
+  .lab .cta{display:flex;align-items:center;gap:2mm;font-size:9.5pt;font-weight:800;color:#1f5a4a;margin-top:1mm}
+  .lab .cta svg{width:5mm;height:5mm;flex:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.6V4.5a1 1 0 0 1 1-1h7.1a1 1 0 0 1 .7.3l8.2 8.2a1 1 0 0 1 0 1.4l-7.1 7.1a1 1 0 0 1-1.4 0l-8.2-8.2a1 1 0 0 1-.3-.7z"/><circle cx="8.2" cy="8.2" r="1.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.2a1 1 0 0 1-1 .8h-9a1 1 0 0 1-1-.8z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5H6a2 2 0 0 1-2-2z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5h4a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M20.5 15.5l-4.5-4.5-8.5 8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 5 5.1a1.5 1.5 0 0 1 1.5-1.6z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></symbol>
+</svg>
+
+<!-- AUTH -->
+<div class="auth" id="auth" hidden>
+  <div class="auth-box">
+    <div class="auth-top">
+      <a class="brand" href="/" aria-label="ScanStock">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="var(--warm)"/></svg>
+        ScanStock
+      </a>
+      <div class="langs" data-langs></div>
+    </div>
+    <h1 id="authTitle"></h1>
+    <p class="sub" data-i="a.sub"></p>
+    <div class="seg" role="tablist">
+      <button type="button" id="tabIn" data-i="a.in" class="on"></button>
+      <button type="button" id="tabUp" data-i="a.up"></button>
+    </div>
+    <form id="authForm" novalidate>
+      <div id="shopField" hidden>
+        <label class="lbl" for="fShop" data-i="a.shop"></label>
+        <input class="in" id="fShop" name="name" autocomplete="organization" maxlength="80">
+      </div>
+      <label class="lbl" for="fEmail" data-i="a.email"></label>
+      <input class="in" id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" required>
+      <label class="lbl" for="fPass" data-i="a.pass"></label>
+      <input class="in" id="fPass" name="password" type="password" autocomplete="current-password" required minlength="8">
+      <p class="hint" id="passHint" data-i="a.passHint" hidden></p>
+      <p class="err" id="authErr" role="alert"></p>
+      <button class="btn btn-p btn-w" id="authBtn"></button>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="shell" id="app" hidden>
+  <header class="top">
+    <a class="brand" href="#home" aria-label="ScanStock">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="var(--warm)"/></svg>
+      <span class="who"><span>ScanStock</span><span class="shopname" id="shopName"></span></span>
+    </a>
+    <div class="langs" data-langs></div>
+  </header>
+  <nav class="nav" id="nav" aria-label="Menu">
+    <a href="#home" data-v="home"><svg class="ico"><use href="#i-home"/></svg><span data-i="n.home"></span></a>
+    <a href="#items" data-v="items"><svg class="ico"><use href="#i-tag"/></svg><span data-i="n.items"></span></a>
+    <a href="#res" data-v="res"><svg class="ico"><use href="#i-bag"/></svg><span data-i="n.res"></span><span class="count" id="cRes" hidden></span></a>
+    <a href="#msg" data-v="msg"><svg class="ico"><use href="#i-chat"/></svg><span data-i="n.msg"></span><span class="count" id="cMsg" hidden></span></a>
+    <a href="#set" data-v="set"><svg class="ico"><use href="#i-set"/></svg><span data-i="n.set"></span></a>
+    <a href="#logout" class="out" data-logout><svg class="ico"><use href="#i-out"/></svg><span data-i="out"></span></a>
+  </nav>
+  <main id="view"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+
+<script src="/qr.js"></script>
+<script>
+"use strict";
+const D={
+en:{"a.inTitle":"Welcome back","a.upTitle":"Set up your shop","a.sub":"Stock, reservations and customer questions, all in one place.","a.in":"Log in","a.up":"Create a shop","a.shop":"Shop name","a.email":"Email","a.pass":"Password","a.passHint":"At least 8 characters","a.goIn":"Log in","a.goUp":"Create my shop",
+"err.bad_login":"Wrong email or password.","err.email_taken":"There is already a shop with this email. Log in instead.","err.weak_password":"The password needs at least 8 characters.","err.invalid":"Please check the fields.","err.server_error":"Something went wrong. Please try again.","err.net":"No connection. Check your internet and try again.","err.too_large":"This photo is too large.","err.not_found":"This no longer exists.",
+"n.home":"Overview","n.items":"Items","n.res":"Reservations","n.msg":"Questions","n.set":"Settings","out":"Log out",
+"o.hi":"Hello, {name}","o.newRes":"New reservations","o.newMsg":"Unanswered questions","o.scans":"QR scans","o.today":"reserved today","o.items":"items",
+"o.low":"Running low","o.lowNone":"Nothing is running low.","o.top":"Most scanned","o.topNone":"Scans show here once customers start using your QR codes.","o.left":"{n} left","o.out":"Sold out",
+"o.pushT":"Get alerts on this phone","o.pushD":"A notification as soon as a customer reserves or asks a question.","o.pushB":"Turn on",
+"o.startT":"Add your first item","o.startD":"Give it a name, its sizes and how many you have. Then print its QR label and put it in the window.","o.startB":"Add an item",
+"i.add":"Add item","i.search":"Search","i.none":"No items yet.","i.noMatch":"No item matches “{q}”.","i.stock":"{n} in stock","i.hidden":"Hidden","i.scans":"{n} scans","i.labels":"QR labels","i.edit":"Edit","i.qr":"QR label","i.view":"Customer view",
+"e.new":"New item","e.edit":"Edit item","e.back":"Items","e.photoAdd":"Add a photo","e.photoChange":"Change photo","e.photoRemove":"Remove","e.name":"Name","e.price":"Price (€)","e.ref":"Reference","e.opt":"optional","e.desc":"Description",
+"e.colors":"Colours","e.sizes":"Sizes","e.colorPh":"e.g. Navy","e.sizePh":"e.g. M","e.addBtn":"Add","e.varHint":"Leave empty if the item comes in just one version.",
+"e.stock":"How many do you have?","e.qty":"Quantity","e.visible":"Visible to customers","e.save":"Save","e.saved":"Saved","e.del":"Delete item","e.delQ":"Delete this item? Its QR code will stop working.","e.needName":"Give the item a name.",
+"l.title":"QR labels","l.d":"Choose the items, then print. Each label opens the item's live stock page.","l.all":"Select all","l.print":"Print {n} labels","l.scan":"Scan for sizes & stock","l.none":"Add an item first.",
+"r.none":"No reservations yet.","r.noneOpen":"No open reservations.","r.open":"Open","r.all":"All","r.until":"Held until {t}","r.call":"Call","r.ready":"Ready for pickup","r.collected":"Collected","r.cancel":"Cancel","r.cancelQ":"Cancel this reservation? The item goes back into stock.","r.code":"Pickup code",
+"r.s.new":"New","r.s.ready":"Ready","r.s.collected":"Collected","r.s.cancelled":"Cancelled","r.s.expired":"Expired",
+"m.none":"No questions yet.","m.about":"About {item}","m.ph":"Write your answer…","m.send":"Send reply","m.you":"Your reply","m.done":"Mark as done","m.note":"The customer sees your reply on the item page.","m.anon":"Customer",
+"m.s.new":"New","m.s.answered":"Answered","m.s.done":"Done",
+"s.shop":"Shop details","s.name":"Shop name","s.address":"Address","s.phone":"Phone","s.hours":"Opening hours","s.hoursPh":"Mon–Sat 10:00–19:00","s.hold":"Keep reservations for","s.h":"hours","s.save":"Save changes",
+"s.alerts":"Alerts","s.aAdmin":"In this admin page","s.aAdminD":"New things get a badge in the menu.","s.aEmail":"By email","s.aEmailD":"To {email}","s.aEmailOff":"Email sending isn't switched on yet. Your choice is saved and starts working as soon as it is.","s.always":"Always on",
+"s.aPush":"Phone notifications","s.pushOn":"On for this device","s.pushOff":"Off on this device","s.pushOnB":"Turn on","s.pushOffB":"Turn off","s.pushTest":"Send a test","s.pushSent":"Test sent. It should arrive in a few seconds.","s.pushUnsup":"This browser can't receive notifications. On iPhone, add ScanStock to your home screen first, then open it from there.","s.pushDenied":"Notifications are blocked for this site. Allow them in your browser's site settings.","s.pushBrave":"Couldn't turn on notifications. In Brave, switch on “Use Google services for push messaging” under Settings › Privacy, then try again.",
+"s.till":"Till system","s.tillD":"Connect your till and stock updates itself after every sale. We're building the first connections now.","s.soon":"Coming soon","s.tillQ":"Which till do you use?","s.tillNone":"None","s.tillOther":"Other","s.tillThanks":"Noted. We'll let you know when {p} can be connected.",
+"s.account":"Account","s.passCur":"Current password","s.passNew":"New password","s.passB":"Change password","s.passOk":"Password changed.",
+"ago.now":"just now","ago.m":"{n} min ago","ago.h":"{n} h ago","ago.d":"{n} d ago","oneSize":"One size"},
+fr:{"a.inTitle":"Bon retour","a.upTitle":"Créez votre boutique","a.sub":"Stock, réservations et questions des clients, au même endroit.","a.in":"Connexion","a.up":"Créer une boutique","a.shop":"Nom de la boutique","a.email":"E-mail","a.pass":"Mot de passe","a.passHint":"Au moins 8 caractères","a.goIn":"Se connecter","a.goUp":"Créer ma boutique",
+"err.bad_login":"E-mail ou mot de passe incorrect.","err.email_taken":"Une boutique existe déjà avec cet e-mail. Connectez-vous.","err.weak_password":"Le mot de passe doit contenir au moins 8 caractères.","err.invalid":"Vérifiez les champs.","err.server_error":"Une erreur s'est produite. Réessayez.","err.net":"Pas de connexion. Vérifiez internet et réessayez.","err.too_large":"Cette photo est trop lourde.","err.not_found":"Cet élément n'existe plus.",
+"n.home":"Accueil","n.items":"Articles","n.res":"Réservations","n.msg":"Questions","n.set":"Réglages","out":"Déconnexion",
+"o.hi":"Bonjour, {name}","o.newRes":"Nouvelles réservations","o.newMsg":"Questions sans réponse","o.scans":"scans QR","o.today":"réservé aujourd'hui","o.items":"articles",
+"o.low":"Bientôt épuisé","o.lowNone":"Rien n'est bientôt épuisé.","o.top":"Les plus scannés","o.topNone":"Les scans apparaîtront ici dès que les clients utiliseront vos codes QR.","o.left":"Plus que {n}","o.out":"Épuisé",
+"o.pushT":"Recevoir les alertes sur ce téléphone","o.pushD":"Une notification dès qu'un client réserve ou pose une question.","o.pushB":"Activer",
+"o.startT":"Ajoutez votre premier article","o.startD":"Donnez-lui un nom, ses tailles et la quantité en stock. Imprimez ensuite son étiquette QR et placez-la en vitrine.","o.startB":"Ajouter un article",
+"i.add":"Ajouter","i.search":"Rechercher","i.none":"Aucun article pour l'instant.","i.noMatch":"Aucun article ne correspond à « {q} ».","i.stock":"{n} en stock","i.hidden":"Masqué","i.scans":"{n} scans","i.labels":"Étiquettes QR","i.edit":"Modifier","i.qr":"Étiquette QR","i.view":"Vue client",
+"e.new":"Nouvel article","e.edit":"Modifier l'article","e.back":"Articles","e.photoAdd":"Ajouter une photo","e.photoChange":"Changer la photo","e.photoRemove":"Retirer","e.name":"Nom","e.price":"Prix (€)","e.ref":"Référence","e.opt":"facultatif","e.desc":"Description",
+"e.colors":"Couleurs","e.sizes":"Tailles","e.colorPh":"ex. Marine","e.sizePh":"ex. M","e.addBtn":"Ajouter","e.varHint":"Laissez vide si l'article n'existe qu'en une seule version.",
+"e.stock":"Combien en avez-vous ?","e.qty":"Quantité","e.visible":"Visible pour les clients","e.save":"Enregistrer","e.saved":"Enregistré","e.del":"Supprimer l'article","e.delQ":"Supprimer cet article ? Son code QR ne fonctionnera plus.","e.needName":"Donnez un nom à l'article.",
+"l.title":"Étiquettes QR","l.d":"Choisissez les articles, puis imprimez. Chaque étiquette ouvre la page de stock en direct de l'article.","l.all":"Tout sélectionner","l.print":"Imprimer {n} étiquettes","l.scan":"Scannez pour voir tailles et stock","l.none":"Ajoutez d'abord un article.",
+"r.none":"Aucune réservation pour l'instant.","r.noneOpen":"Aucune réservation en cours.","r.open":"En cours","r.all":"Toutes","r.until":"Réservé jusqu'à {t}","r.call":"Appeler","r.ready":"Prêt à retirer","r.collected":"Retiré","r.cancel":"Annuler","r.cancelQ":"Annuler cette réservation ? L'article retourne en stock.","r.code":"Code de retrait",
+"r.s.new":"Nouvelle","r.s.ready":"Prête","r.s.collected":"Retirée","r.s.cancelled":"Annulée","r.s.expired":"Expirée",
+"m.none":"Aucune question pour l'instant.","m.about":"À propos de {item}","m.ph":"Écrivez votre réponse…","m.send":"Envoyer la réponse","m.you":"Votre réponse","m.done":"Marquer comme traitée","m.note":"Le client voit votre réponse sur la page de l'article.","m.anon":"Client",
+"m.s.new":"Nouvelle","m.s.answered":"Répondue","m.s.done":"Traitée",
+"s.shop":"Votre boutique","s.name":"Nom de la boutique","s.address":"Adresse","s.phone":"Téléphone","s.hours":"Horaires d'ouverture","s.hoursPh":"Lun–sam 10h–19h","s.hold":"Garder les réservations pendant","s.h":"heures","s.save":"Enregistrer",
+"s.alerts":"Alertes","s.aAdmin":"Dans cette page","s.aAdminD":"Les nouveautés affichent un badge dans le menu.","s.aEmail":"Par e-mail","s.aEmailD":"À {email}","s.aEmailOff":"L'envoi d'e-mails n'est pas encore activé. Votre choix est enregistré et fonctionnera dès qu'il le sera.","s.always":"Toujours actif",
+"s.aPush":"Notifications sur le téléphone","s.pushOn":"Activées sur cet appareil","s.pushOff":"Désactivées sur cet appareil","s.pushOnB":"Activer","s.pushOffB":"Désactiver","s.pushTest":"Envoyer un test","s.pushSent":"Test envoyé. Il devrait arriver dans quelques secondes.","s.pushUnsup":"Ce navigateur ne peut pas recevoir de notifications. Sur iPhone, ajoutez d'abord ScanStock à l'écran d'accueil, puis ouvrez-le depuis là.","s.pushDenied":"Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages du site de votre navigateur.","s.pushBrave":"Impossible d'activer les notifications. Dans Brave, activez « Utiliser les services Google pour la messagerie push » dans Paramètres › Confidentialité, puis réessayez.",
+"s.till":"Système de caisse","s.tillD":"Connectez votre caisse et le stock se met à jour après chaque vente. Nous préparons les premières connexions.","s.soon":"Bientôt","s.tillQ":"Quelle caisse utilisez-vous ?","s.tillNone":"Aucune","s.tillOther":"Autre","s.tillThanks":"C'est noté. Nous vous préviendrons dès que {p} pourra être connectée.",
+"s.account":"Compte","s.passCur":"Mot de passe actuel","s.passNew":"Nouveau mot de passe","s.passB":"Changer le mot de passe","s.passOk":"Mot de passe modifié.",
+"ago.now":"à l'instant","ago.m":"il y a {n} min","ago.h":"il y a {n} h","ago.d":"il y a {n} j","oneSize":"Taille unique"},
+de:{"a.inTitle":"Willkommen zurück","a.upTitle":"Richten Sie Ihr Geschäft ein","a.sub":"Bestand, Reservierungen und Kundenfragen an einem Ort.","a.in":"Anmelden","a.up":"Geschäft erstellen","a.shop":"Name des Geschäfts","a.email":"E-Mail","a.pass":"Passwort","a.passHint":"Mindestens 8 Zeichen","a.goIn":"Anmelden","a.goUp":"Mein Geschäft erstellen",
+"err.bad_login":"E-Mail oder Passwort ist falsch.","err.email_taken":"Mit dieser E-Mail gibt es bereits ein Geschäft. Bitte melden Sie sich an.","err.weak_password":"Das Passwort braucht mindestens 8 Zeichen.","err.invalid":"Bitte prüfen Sie die Felder.","err.server_error":"Etwas ist schiefgelaufen. Bitte erneut versuchen.","err.net":"Keine Verbindung. Prüfen Sie das Internet und versuchen Sie es erneut.","err.too_large":"Dieses Foto ist zu groß.","err.not_found":"Das gibt es nicht mehr.",
+"n.home":"Übersicht","n.items":"Artikel","n.res":"Reservierungen","n.msg":"Fragen","n.set":"Einstellungen","out":"Abmelden",
+"o.hi":"Hallo, {name}","o.newRes":"Neue Reservierungen","o.newMsg":"Offene Fragen","o.scans":"QR-Scans","o.today":"heute reserviert","o.items":"Artikel",
+"o.low":"Fast ausverkauft","o.lowNone":"Nichts ist fast ausverkauft.","o.top":"Am häufigsten gescannt","o.topNone":"Scans erscheinen hier, sobald Kunden Ihre QR-Codes nutzen.","o.left":"Noch {n}","o.out":"Ausverkauft",
+"o.pushT":"Mitteilungen auf diesem Handy","o.pushD":"Eine Mitteilung, sobald ein Kunde reserviert oder eine Frage stellt.","o.pushB":"Einschalten",
+"o.startT":"Fügen Sie Ihren ersten Artikel hinzu","o.startD":"Name, Größen und Stückzahl eingeben. Dann das QR-Etikett drucken und ins Schaufenster stellen.","o.startB":"Artikel hinzufügen",
+"i.add":"Hinzufügen","i.search":"Suchen","i.none":"Noch keine Artikel.","i.noMatch":"Kein Artikel passt zu „{q}“.","i.stock":"{n} auf Lager","i.hidden":"Ausgeblendet","i.scans":"{n} Scans","i.labels":"QR-Etiketten","i.edit":"Bearbeiten","i.qr":"QR-Etikett","i.view":"Kundenansicht",
+"e.new":"Neuer Artikel","e.edit":"Artikel bearbeiten","e.back":"Artikel","e.photoAdd":"Foto hinzufügen","e.photoChange":"Foto ändern","e.photoRemove":"Entfernen","e.name":"Name","e.price":"Preis (€)","e.ref":"Referenz","e.opt":"optional","e.desc":"Beschreibung",
+"e.colors":"Farben","e.sizes":"Größen","e.colorPh":"z. B. Marine","e.sizePh":"z. B. M","e.addBtn":"Hinzufügen","e.varHint":"Leer lassen, wenn es den Artikel nur in einer Ausführung gibt.",
+"e.stock":"Wie viele haben Sie?","e.qty":"Menge","e.visible":"Für Kunden sichtbar","e.save":"Speichern","e.saved":"Gespeichert","e.del":"Artikel löschen","e.delQ":"Diesen Artikel löschen? Sein QR-Code funktioniert dann nicht mehr.","e.needName":"Geben Sie dem Artikel einen Namen.",
+"l.title":"QR-Etiketten","l.d":"Wählen Sie die Artikel und drucken Sie. Jedes Etikett öffnet die Live-Bestandsseite des Artikels.","l.all":"Alle auswählen","l.print":"{n} Etiketten drucken","l.scan":"Scannen für Größen & Bestand","l.none":"Fügen Sie zuerst einen Artikel hinzu.",
+"r.none":"Noch keine Reservierungen.","r.noneOpen":"Keine offenen Reservierungen.","r.open":"Offen","r.all":"Alle","r.until":"Reserviert bis {t}","r.call":"Anrufen","r.ready":"Abholbereit","r.collected":"Abgeholt","r.cancel":"Stornieren","r.cancelQ":"Diese Reservierung stornieren? Der Artikel kommt zurück in den Bestand.","r.code":"Abholcode",
+"r.s.new":"Neu","r.s.ready":"Bereit","r.s.collected":"Abgeholt","r.s.cancelled":"Storniert","r.s.expired":"Abgelaufen",
+"m.none":"Noch keine Fragen.","m.about":"Zu {item}","m.ph":"Ihre Antwort…","m.send":"Antwort senden","m.you":"Ihre Antwort","m.done":"Als erledigt markieren","m.note":"Der Kunde sieht Ihre Antwort auf der Artikelseite.","m.anon":"Kunde",
+"m.s.new":"Neu","m.s.answered":"Beantwortet","m.s.done":"Erledigt",
+"s.shop":"Ihr Geschäft","s.name":"Name des Geschäfts","s.address":"Adresse","s.phone":"Telefon","s.hours":"Öffnungszeiten","s.hoursPh":"Mo–Sa 10–19 Uhr","s.hold":"Reservierungen halten für","s.h":"Stunden","s.save":"Änderungen speichern",
+"s.alerts":"Benachrichtigungen","s.aAdmin":"Auf dieser Seite","s.aAdminD":"Neues bekommt ein Abzeichen im Menü.","s.aEmail":"Per E-Mail","s.aEmailD":"An {email}","s.aEmailOff":"Der E-Mail-Versand ist noch nicht eingeschaltet. Ihre Wahl ist gespeichert und gilt, sobald er läuft.","s.always":"Immer aktiv",
+"s.aPush":"Handy-Mitteilungen","s.pushOn":"Auf diesem Gerät an","s.pushOff":"Auf diesem Gerät aus","s.pushOnB":"Einschalten","s.pushOffB":"Ausschalten","s.pushTest":"Test senden","s.pushSent":"Test gesendet. Er sollte in wenigen Sekunden ankommen.","s.pushUnsup":"Dieser Browser kann keine Mitteilungen empfangen. Auf dem iPhone fügen Sie ScanStock zuerst zum Home-Bildschirm hinzu und öffnen es von dort.","s.pushDenied":"Mitteilungen sind für diese Seite blockiert. Erlauben Sie sie in den Website-Einstellungen Ihres Browsers.","s.pushBrave":"Mitteilungen konnten nicht eingeschaltet werden. Schalten Sie in Brave unter Einstellungen › Datenschutz „Google-Dienste für Push-Nachrichten verwenden“ ein und versuchen Sie es erneut.",
+"s.till":"Kassensystem","s.tillD":"Verbinden Sie Ihre Kasse, und der Bestand aktualisiert sich nach jedem Verkauf. Wir bauen gerade die ersten Anbindungen.","s.soon":"Demnächst","s.tillQ":"Welche Kasse nutzen Sie?","s.tillNone":"Keine","s.tillOther":"Andere","s.tillThanks":"Notiert. Wir melden uns, sobald {p} verbunden werden kann.",
+"s.account":"Konto","s.passCur":"Aktuelles Passwort","s.passNew":"Neues Passwort","s.passB":"Passwort ändern","s.passOk":"Passwort geändert.",
+"ago.now":"gerade eben","ago.m":"vor {n} Min.","ago.h":"vor {n} Std.","ago.d":"vor {n} T.","oneSize":"Einheitsgröße"},
+pt:{"a.inTitle":"Bem-vindo de volta","a.upTitle":"Crie a sua loja","a.sub":"Stock, reservas e perguntas dos clientes, num só lugar.","a.in":"Entrar","a.up":"Criar loja","a.shop":"Nome da loja","a.email":"E-mail","a.pass":"Palavra-passe","a.passHint":"Pelo menos 8 caracteres","a.goIn":"Entrar","a.goUp":"Criar a minha loja",
+"err.bad_login":"E-mail ou palavra-passe incorretos.","err.email_taken":"Já existe uma loja com este e-mail. Entre na sua conta.","err.weak_password":"A palavra-passe precisa de pelo menos 8 caracteres.","err.invalid":"Verifique os campos.","err.server_error":"Algo correu mal. Tente novamente.","err.net":"Sem ligação. Verifique a internet e tente novamente.","err.too_large":"Esta foto é demasiado grande.","err.not_found":"Isto já não existe.",
+"n.home":"Resumo","n.items":"Artigos","n.res":"Reservas","n.msg":"Perguntas","n.set":"Definições","out":"Sair",
+"o.hi":"Olá, {name}","o.newRes":"Novas reservas","o.newMsg":"Perguntas por responder","o.scans":"leituras QR","o.today":"reservado hoje","o.items":"artigos",
+"o.low":"Quase esgotado","o.lowNone":"Nada está quase esgotado.","o.top":"Mais digitalizados","o.topNone":"As leituras aparecem aqui quando os clientes começarem a usar os seus códigos QR.","o.left":"Restam {n}","o.out":"Esgotado",
+"o.pushT":"Receber alertas neste telemóvel","o.pushD":"Uma notificação assim que um cliente reserva ou faz uma pergunta.","o.pushB":"Ativar",
+"o.startT":"Adicione o seu primeiro artigo","o.startD":"Indique o nome, os tamanhos e quantos tem. Depois imprima a etiqueta QR e coloque-a na montra.","o.startB":"Adicionar artigo",
+"i.add":"Adicionar","i.search":"Pesquisar","i.none":"Ainda não há artigos.","i.noMatch":"Nenhum artigo corresponde a «{q}».","i.stock":"{n} em stock","i.hidden":"Oculto","i.scans":"{n} leituras","i.labels":"Etiquetas QR","i.edit":"Editar","i.qr":"Etiqueta QR","i.view":"Vista do cliente",
+"e.new":"Novo artigo","e.edit":"Editar artigo","e.back":"Artigos","e.photoAdd":"Adicionar foto","e.photoChange":"Mudar foto","e.photoRemove":"Remover","e.name":"Nome","e.price":"Preço (€)","e.ref":"Referência","e.opt":"opcional","e.desc":"Descrição",
+"e.colors":"Cores","e.sizes":"Tamanhos","e.colorPh":"ex. Azul-marinho","e.sizePh":"ex. M","e.addBtn":"Adicionar","e.varHint":"Deixe vazio se o artigo só existe numa versão.",
+"e.stock":"Quantos tem?","e.qty":"Quantidade","e.visible":"Visível para os clientes","e.save":"Guardar","e.saved":"Guardado","e.del":"Eliminar artigo","e.delQ":"Eliminar este artigo? O código QR deixa de funcionar.","e.needName":"Dê um nome ao artigo.",
+"l.title":"Etiquetas QR","l.d":"Escolha os artigos e imprima. Cada etiqueta abre a página de stock em direto do artigo.","l.all":"Selecionar tudo","l.print":"Imprimir {n} etiquetas","l.scan":"Digitalize para ver tamanhos e stock","l.none":"Adicione primeiro um artigo.",
+"r.none":"Ainda não há reservas.","r.noneOpen":"Sem reservas em aberto.","r.open":"Em aberto","r.all":"Todas","r.until":"Reservado até {t}","r.call":"Ligar","r.ready":"Pronto a levantar","r.collected":"Levantado","r.cancel":"Cancelar","r.cancelQ":"Cancelar esta reserva? O artigo volta ao stock.","r.code":"Código de levantamento",
+"r.s.new":"Nova","r.s.ready":"Pronta","r.s.collected":"Levantada","r.s.cancelled":"Cancelada","r.s.expired":"Expirada",
+"m.none":"Ainda não há perguntas.","m.about":"Sobre {item}","m.ph":"Escreva a sua resposta…","m.send":"Enviar resposta","m.you":"A sua resposta","m.done":"Marcar como tratada","m.note":"O cliente vê a sua resposta na página do artigo.","m.anon":"Cliente",
+"m.s.new":"Nova","m.s.answered":"Respondida","m.s.done":"Tratada",
+"s.shop":"A sua loja","s.name":"Nome da loja","s.address":"Morada","s.phone":"Telefone","s.hours":"Horário","s.hoursPh":"Seg–Sáb 10h–19h","s.hold":"Manter reservas durante","s.h":"horas","s.save":"Guardar alterações",
+"s.alerts":"Alertas","s.aAdmin":"Nesta página","s.aAdminD":"As novidades mostram um indicador no menu.","s.aEmail":"Por e-mail","s.aEmailD":"Para {email}","s.aEmailOff":"O envio de e-mails ainda não está ativo. A sua escolha fica guardada e funciona assim que estiver.","s.always":"Sempre ativo",
+"s.aPush":"Notificações no telemóvel","s.pushOn":"Ativas neste dispositivo","s.pushOff":"Desativadas neste dispositivo","s.pushOnB":"Ativar","s.pushOffB":"Desativar","s.pushTest":"Enviar teste","s.pushSent":"Teste enviado. Deve chegar em poucos segundos.","s.pushUnsup":"Este navegador não pode receber notificações. No iPhone, adicione primeiro o ScanStock ao ecrã principal e abra-o a partir daí.","s.pushDenied":"As notificações estão bloqueadas para este site. Permita-as nas definições do site do seu navegador.","s.pushBrave":"Não foi possível ativar as notificações. No Brave, ative «Usar os serviços Google para mensagens push» em Definições › Privacidade e tente novamente.",
+"s.till":"Sistema de caixa","s.tillD":"Ligue a sua caixa e o stock atualiza-se após cada venda. Estamos a preparar as primeiras ligações.","s.soon":"Em breve","s.tillQ":"Que caixa usa?","s.tillNone":"Nenhuma","s.tillOther":"Outra","s.tillThanks":"Anotado. Avisamos quando {p} puder ser ligado.",
+"s.account":"Conta","s.passCur":"Palavra-passe atual","s.passNew":"Nova palavra-passe","s.passB":"Mudar palavra-passe","s.passOk":"Palavra-passe alterada.",
+"ago.now":"agora mesmo","ago.m":"há {n} min","ago.h":"há {n} h","ago.d":"há {n} d","oneSize":"Tamanho único"}
+};
+const LANGS=["fr","en","de","pt"],LOC={fr:"fr-LU",en:"en-IE",de:"de-LU",pt:"pt-PT"};
+function pickLang(){const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q;try{const s=localStorage.getItem("ss-lang");if(LANGS.includes(s))return s}catch(e){}const n=(navigator.language||"fr").slice(0,2);return LANGS.includes(n)?n:"fr"}
+let lang=pickLang();
+const t=(k,v)=>{let s=(D[lang]&&D[lang][k])||D.en[k]||k;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const ico=(n,c="ico")=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const money=c=>new Intl.NumberFormat(LOC[lang],{style:"currency",currency:"EUR"}).format((c||0)/100);
+const when=iso=>new Intl.DateTimeFormat(LOC[lang],{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).format(new Date(iso));
+function ago(iso){const m=Math.round((Date.now()-new Date(iso))/6e4);if(m<1)return t("ago.now");if(m<60)return t("ago.m",{n:m});const h=Math.round(m/60);if(h<24)return t("ago.h",{n:h});return t("ago.d",{n:Math.round(h/24)})}
+const vlabel=v=>[v.color,v.size].filter(Boolean).join(" · ")||t("oneSize");
+
+/* ---------- api ---------- */
+class ApiErr extends Error{constructor(s,c){super(c);this.status=s;this.code=c}}
+async function api(path,o={}){
+  let r;
+  try{r=await fetch("/api/"+path,{method:o.method||"GET",headers:o.body!==undefined?{"Content-Type":"application/json"}:{},body:o.body!==undefined?JSON.stringify(o.body):undefined,credentials:"same-origin"})}
+  catch(e){throw new ApiErr(0,"net")}
+  let d={};try{d=await r.json()}catch(e){}
+  if(r.status===401&&!path.startsWith("auth/")){S.shop=null;showAuth();throw new ApiErr(401,"unauthorized")}
+  if(!r.ok)throw new ApiErr(r.status,d.error||"server_error");
+  return d;
+}
+const errText=e=>t("err."+(e&&e.code||"server_error"))!=="err."+(e&&e.code)?t("err."+e.code):t("err.server_error");
+let toastT;function toast(msg,bad){const el=$("#toast");el.textContent=msg;el.classList.toggle("bad",!!bad);el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2600)}
+
+/* ---------- state ---------- */
+const S={shop:null,sum:null,items:null,res:null,msg:null,open:null,q:"",rf:"open",emailOn:false,ed:null};
+
+/* ---------- i18n apply ---------- */
+function applyStatic(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+  document.querySelectorAll("[data-langs]").forEach(box=>{box.innerHTML=LANGS.map(l=>`<button type="button" data-l="${l}" class="${l===lang?"on":""}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("")});
+  setAuthMode(authMode);
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-l]");if(!b)return;
+  lang=b.dataset.l;try{localStorage.setItem("ss-lang",lang)}catch(_){}
+  applyStatic();if(S.shop){route();api("admin/me",{method:"PUT",body:{...S.shop,lang}}).then(()=>S.shop.lang=lang).catch(()=>{})}
+});
+
+/* ---------- auth ---------- */
+let authMode="in";
+function setAuthMode(m){authMode=m;$("#tabIn").classList.toggle("on",m==="in");$("#tabUp").classList.toggle("on",m==="up");$("#shopField").hidden=m!=="up";$("#passHint").hidden=m!=="up";$("#authTitle").textContent=t(m==="in"?"a.inTitle":"a.upTitle");$("#authBtn").textContent=t(m==="in"?"a.goIn":"a.goUp");$("#fPass").autocomplete=m==="in"?"current-password":"new-password";$("#authErr").textContent=""}
+$("#tabIn").onclick=()=>setAuthMode("in");$("#tabUp").onclick=()=>setAuthMode("up");
+$("#authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const err=$("#authErr"),btn=$("#authBtn");err.textContent="";
+  const email=$("#fEmail").value.trim(),password=$("#fPass").value,name=$("#fShop").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!password||(authMode==="up"&&!name)){err.textContent=t("err.invalid");return}
+  if(authMode==="up"&&password.length<8){err.textContent=t("err.weak_password");return}
+  btn.disabled=true;
+  try{await api("auth/"+(authMode==="in"?"login":"register"),{method:"POST",body:{email,password,name,lang}});$("#fPass").value="";await boot()}
+  catch(x){err.textContent=errText(x)}
+  finally{btn.disabled=false}
+});
+function showAuth(){$("#app").hidden=true;$("#auth").hidden=false;stopPoll();if(new URLSearchParams(location.search).has("new"))setAuthMode("up")}
+async function logout(){try{await api("auth/logout",{method:"POST"})}catch(_){}S.shop=null;S.items=S.res=S.msg=S.sum=null;location.hash="";showAuth()}
+document.addEventListener("click",e=>{if(e.target.closest("[data-logout]")){e.preventDefault();logout()}});
+
+/* ---------- boot ---------- */
+async function boot(){
+  applyStatic();
+  try{const d=await api("admin/me");S.shop=d.shop}catch(e){if(e.code!=="unauthorized"){$("#auth").hidden=false;$("#authErr").textContent=errText(e)}return}
+  if(!localStorageHas()&&LANGS.includes(S.shop.lang)&&S.shop.lang!==lang){lang=S.shop.lang;applyStatic()}
+  $("#auth").hidden=true;$("#app").hidden=false;$("#shopName").textContent=S.shop.name;
+  api("admin/email/status").then(d=>S.emailOn=d.configured).catch(()=>{});
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("/admin-sw.js").catch(()=>{});
+  await loadSum();route();startPoll();
+}
+function localStorageHas(){try{return !!localStorage.getItem("ss-lang")}catch(_){return false}}
+
+/* ---------- polling & badges ---------- */
+let pollT;
+function startPoll(){stopPoll();pollT=setInterval(tick,30000)}
+function stopPoll(){clearInterval(pollT)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.shop)tick()});
+async function tick(){
+  const before=S.sum?S.sum.newReservations+"/"+S.sum.newMessages:"";
+  try{await loadSum()}catch(_){return}
+  const after=S.sum.newReservations+"/"+S.sum.newMessages;
+  if(before!==after){const v=view();if(v==="home")route();if(v==="res"){S.res=null;route()}if(v==="msg"){S.msg=null;route()}}
+}
+async function loadSum(){S.sum=await api("admin/summary");badges()}
+function badges(){
+  const set=(el,n)=>{el.hidden=!n;el.textContent=n>99?"99+":n};
+  set($("#cRes"),S.sum?S.sum.newReservations:0);set($("#cMsg"),S.sum?S.sum.newMessages:0);
+  const n=S.sum?S.sum.newReservations+S.sum.newMessages:0;document.title=(n?`(${n}) `:"")+"ScanStock · Admin";
+}
+
+/* ---------- router ---------- */
+const view=()=>(location.hash.slice(1).split("/")[0]||"home");
+window.addEventListener("hashchange",()=>{if(S.shop)route()});
+async function route(){
+  const [v,arg]=location.hash.slice(1).split("/");
+  const key=v||"home";
+  if(key!=="item")S.ed=null;
+  document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(key==="item"||key==="labels"?"items":key)));
+  const main=$("#view");
+  try{
+    if(key==="home")return renderHome(main);
+    if(key==="items")return await renderItems(main);
+    if(key==="item")return await renderEditor(main,arg);
+    if(key==="labels")return await renderLabels(main);
+    if(key==="res")return await renderRes(main);
+    if(key==="msg")return await renderMsg(main);
+    if(key==="set")return await renderSet(main);
+    location.hash="home";
+  }catch(e){if(e.code!=="unauthorized")main.innerHTML=`<p class="empty">${esc(errText(e))}</p>`}
+}
+const loading=m=>m.innerHTML=`<div class="loading"><span class="spin"></span></div>`;
+window.scrollToTop=()=>window.scrollTo(0,0);
+
+/* ---------- overview ---------- */
+async function renderHome(m){
+  if(!S.sum)await loadSum();
+  const s=S.sum;
+  const push=await pushState();
+  m.innerHTML=`
+  <div class="head"><h1>${esc(t("o.hi",{name:S.shop.name}))}</h1></div>
+  <div class="alerts">
+    <a class="alert ${s.newReservations?"hot":""}" href="#res"><b>${s.newReservations}</b><span>${t("o.newRes")}</span></a>
+    <a class="alert ${s.newMessages?"hot":""}" href="#msg"><b>${s.newMessages}</b><span>${t("o.newMsg")}</span></a>
+  </div>
+  <div class="minis"><div><b>${s.scans}</b>${t("o.scans")}</div><div><b>${s.reservationsToday}</b>${t("o.today")}</div><div><b>${s.items}</b>${t("o.items")}</div></div>
+  ${!s.items?`<div class="panel cta"><span class="ic">${ico("tag")}</span><div><h2>${t("o.startT")}</h2><p>${t("o.startD")}</p><a class="btn btn-p" href="#item/new">${ico("plus")}${t("o.startB")}</a></div></div>`:""}
+  ${push==="off"?`<div class="panel cta"><span class="ic">${ico("bell")}</span><div><h2>${t("o.pushT")}</h2><p>${t("o.pushD")}</p><button class="btn btn-g btn-s" id="pushGo">${t("o.pushB")}</button></div></div>`:""}
+  ${s.items?`<div class="panel"><h2>${t("o.low")}</h2>${s.low.length?`<ul class="list">${s.low.map(l=>`<li><a href="#item/${l.id}" style="text-decoration:none"><span>${esc(l.name)}</span><span class="sub">${esc(vlabel(l))}</span></a><span class="tag ${l.qty?"t-low":"t-out"}">${l.qty?t("o.left",{n:l.qty}):t("o.out")}</span></li>`).join("")}</ul>`:`<p class="hint">${t("o.lowNone")}</p>`}</div>
+  <div class="panel"><h2>${t("o.top")}</h2>${s.top.length?`<ul class="list">${s.top.map(i=>`<li><span>${esc(i.name)}</span><span class="tag t-mute">${t("i.scans",{n:i.scans})}</span></li>`).join("")}</ul>`:`<p class="hint">${t("o.topNone")}</p>`}</div>`:""}`;
+  const g=$("#pushGo");if(g)g.onclick=async()=>{await pushOn();renderHome(m)};
+}
+
+/* ---------- items ---------- */
+async function loadItems(force){if(!S.items||force)S.items=(await api("admin/items")).items}
+const total=i=>i.variants.reduce((a,v)=>a+v.qty,0);
+const imgUrl=i=>`/api/public/image/${i.id}?v=${encodeURIComponent(i.updated_at||"")}`;
+async function renderItems(m){
+  if(!S.items){loading(m);await loadItems()}
+  m.innerHTML=`
+  <div class="head"><h1>${t("n.items")}</h1><div class="acts">${S.items.length?`<a class="btn btn-g btn-s" href="#labels">${ico("qr")}${t("i.labels")}</a>`:""}<a class="btn btn-p btn-s" href="#item/new">${ico("plus")}${t("i.add")}</a></div></div>
+  ${S.items.length>4?`<div class="search">${ico("search")}<input class="in" id="q" type="search" placeholder="${esc(t("i.search"))}" value="${esc(S.q)}" aria-label="${esc(t("i.search"))}"></div>`:""}
+  <div class="items" id="itemList"></div>`;
+  const q=$("#q");if(q)q.oninput=()=>{S.q=q.value;drawItems()};
+  drawItems();
+}
+function drawItems(){
+  const box=$("#itemList");if(!box)return;
+  if(!S.items.length){box.innerHTML=`<div class="panel cta"><span class="ic">${ico("tag")}</span><div><h2>${t("o.startT")}</h2><p>${t("o.startD")}</p><a class="btn btn-p" href="#item/new">${ico("plus")}${t("o.startB")}</a></div></div>`;return}
+  const q=S.q.trim().toLowerCase();
+  const list=q?S.items.filter(i=>(i.name+" "+i.ref).toLowerCase().includes(q)):S.items;
+  if(!list.length){box.innerHTML=`<p class="empty">${esc(t("i.noMatch",{q:S.q}))}</p>`;return}
+  box.innerHTML=list.map(i=>{const n=total(i),open=S.open===i.id;return `
+  <div class="item ${open?"open":""}" data-id="${i.id}">
+    <button class="item-row" data-toggle aria-expanded="${open}">
+      ${i.has_image?`<img class="thumb" src="${imgUrl(i)}" alt="" loading="lazy">`:`<span class="thumb">${ico("img")}</span>`}
+      <span class="meta"><span class="nm">${esc(i.name)}</span>
+        <span class="ln"><span class="${n?"":"zero"}">${t("i.stock",{n})}</span><span>·</span><span>${money(i.price_cents)}</span>${i.active?"":`<span class="tag t-mute">${t("i.hidden")}</span>`}</span></span>
+      ${ico("down","ico chev")}
+    </button>
+    ${open?`<div class="quick">${i.variants.map(v=>`<div class="vrow"><span class="vl">${esc(vlabel(v))}</span>${stepper(v.id,v.qty,true)}</div>`).join("")}
+      <div class="acts"><a class="btn btn-g btn-s" href="#item/${i.id}">${ico("pen")}${t("i.edit")}</a><a class="btn btn-g btn-s" href="#labels/${i.id}">${ico("qr")}${t("i.qr")}</a><a class="btn btn-g btn-s" href="/i/${i.id}?noscan=1" target="_blank" rel="noopener">${ico("eye")}${t("i.view")}</a></div></div>`:""}
+  </div>`}).join("");
+}
+function stepper(id,qty,live){return `<span class="step" data-step="${esc(id)}" ${live?"data-live":""}><button type="button" data-d="-1" aria-label="−1">${ico("minus")}</button><output aria-live="polite">${qty}</output><button type="button" data-d="1" aria-label="+1">${ico("plus")}</button></span>`}
+document.addEventListener("click",e=>{
+  const tg=e.target.closest("[data-toggle]");
+  if(tg){const id=tg.closest(".item").dataset.id;S.open=S.open===id?null:id;drawItems();return}
+  const sb=e.target.closest(".step[data-live] button");
+  if(sb){liveStep(sb.closest(".step"),+sb.dataset.d)}
+});
+const pending={};
+function liveStep(el,d){
+  const id=el.dataset.step,out=el.querySelector("output");
+  const v=S.items&&S.items.flatMap(i=>i.variants).find(x=>x.id===id);if(!v)return;
+  const nq=Math.max(0,v.qty+d);if(nq===v.qty)return;
+  v.qty=nq;out.textContent=nq;
+  const row=el.closest(".item");if(row){const it=S.items.find(i=>i.id===row.dataset.id);const s=row.querySelector(".ln span");s.textContent=t("i.stock",{n:total(it)});s.className=total(it)?"":"zero"}
+  clearTimeout(pending[id]);
+  pending[id]=setTimeout(async()=>{try{const r=await api("admin/variants/"+id,{method:"PATCH",body:{qty:v.qty}});v.qty=r.qty;S.sum=null}catch(x){toast(errText(x),true);await loadItems(true);drawItems()}},450);
+}
+
+/* ---------- editor ---------- */
+async function renderEditor(m,id){
+  const isNew=id==="new";
+  if(!S.ed||S.ed.key!==id){
+    if(isNew)S.ed={key:id,id:null,name:"",price:"",ref:"",desc:"",active:true,colors:[],sizes:[],qty:{},img:null,newImg:null,dropImg:false};
+    else{loading(m);const {item}=await api("admin/items/"+id);
+      const colors=[...new Set(item.variants.map(v=>v.color).filter(Boolean))],sizes=[...new Set(item.variants.map(v=>v.size).filter(Boolean))],qty={};
+      item.variants.forEach(v=>qty[v.color+"|"+v.size]=v.qty);
+      S.ed={key:id,id:item.id,name:item.name,price:item.price_cents?(item.price_cents/100).toFixed(2):"",ref:item.ref,desc:item.description,active:!!item.active,colors,sizes,qty,img:item.has_image?imgUrl(item):null,newImg:null,dropImg:false}}
+  }
+  const E=S.ed;
+  m.innerHTML=`
+  <a class="back" href="#items">${ico("left")}${t("e.back")}</a>
+  <div class="head"><h1>${t(isNew?"e.new":"e.edit")}</h1></div>
+  <form id="edForm" novalidate>
+  <div class="panel">
+    <div class="photo">
+      <span id="phBox">${photoTag()}</span>
+      <div class="acts"><label class="btn btn-g btn-s">${ico("img")}<span id="phLbl">${t(E.img||E.newImg?"e.photoChange":"e.photoAdd")}</span><input type="file" accept="image/*" id="phIn" class="sr"></label>
+      <button type="button" class="btn btn-d btn-s" id="phDel" ${E.img||E.newImg?"":"hidden"}>${t("e.photoRemove")}</button></div>
+    </div>
+    <label class="lbl" for="eName">${t("e.name")}</label><input class="in" id="eName" value="${esc(E.name)}" maxlength="120" required>
+    <div class="row2">
+      <div><label class="lbl" for="ePrice">${t("e.price")}</label><input class="in" id="ePrice" inputmode="decimal" value="${esc(E.price)}" placeholder="0,00"></div>
+      <div><label class="lbl" for="eRef">${t("e.ref")} <small>· ${t("e.opt")}</small></label><input class="in" id="eRef" value="${esc(E.ref)}" maxlength="40"></div>
+    </div>
+    <label class="lbl" for="eDesc">${t("e.desc")} <small>· ${t("e.opt")}</small></label><textarea class="in" id="eDesc" maxlength="600">${esc(E.desc)}</textarea>
+  </div>
+  <div class="panel">
+    <label class="lbl" for="cIn" style="margin-top:0">${t("e.colors")}</label>
+    <div class="adder"><input class="in" id="cIn" placeholder="${esc(t("e.colorPh"))}" maxlength="40" enterkeyhint="done"><button type="button" class="btn btn-g" data-add="c">${t("e.addBtn")}</button></div>
+    <div class="chips" id="cChips"></div>
+    <label class="lbl" for="sIn">${t("e.sizes")}</label>
+    <div class="adder"><input class="in" id="sIn" placeholder="${esc(t("e.sizePh"))}" maxlength="20" enterkeyhint="done"><button type="button" class="btn btn-g" data-add="s">${t("e.addBtn")}</button></div>
+    <div class="chips" id="sChips"></div>
+    <div class="presets" id="presets"></div>
+    <p class="hint">${t("e.varHint")}</p>
+  </div>
+  <div class="panel"><h2>${t("e.stock")}</h2><div id="matrix"></div></div>
+  <div class="panel"><label class="switch"><span>${t("e.visible")}</span><input type="checkbox" class="tog" id="eAct" ${E.active?"checked":""}></label></div>
+  ${isNew?"":`<button type="button" class="btn btn-d btn-w" id="eDel">${t("e.del")}</button>`}
+  <p class="err" id="edErr" role="alert"></p>
+  <div class="savebar"><a class="btn btn-g" href="#items">${ico("left")}</a><button class="btn btn-p" id="eSave">${t("e.save")}</button></div>
+  </form>`;
+  drawVariants();
+  const bind=(sel,k)=>$(sel).oninput=e=>E[k]=e.target.value;
+  bind("#eName","name");bind("#ePrice","price");bind("#eRef","ref");bind("#eDesc","desc");
+  $("#eAct").onchange=e=>E.active=e.target.checked;
+  const addFrom=(which)=>{const inp=$(which==="c"?"#cIn":"#sIn");const list=which==="c"?E.colors:E.sizes;inp.value.split(",").map(s=>s.trim()).filter(Boolean).forEach(v=>{if(!list.some(x=>x.toLowerCase()===v.toLowerCase()))list.push(v)});inp.value="";drawVariants()};
+  m.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addFrom(b.dataset.add));
+  ["c","s"].forEach(w=>{const inp=$(w==="c"?"#cIn":"#sIn");inp.onkeydown=e=>{if(e.key==="Enter"||e.key===","){e.preventDefault();addFrom(w)}};inp.onblur=()=>{if(inp.value.trim())addFrom(w)}});
+  $("#phIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{E.newImg=await shrink(f);E.dropImg=false;$("#phBox").innerHTML=photoTag();$("#phLbl").textContent=t("e.photoChange");$("#phDel").hidden=false}catch(_){toast(t("err.invalid"),true)}};
+  $("#phDel").onclick=()=>{E.newImg=null;if(E.img)E.dropImg=true;E.img=null;$("#phBox").innerHTML=photoTag();$("#phLbl").textContent=t("e.photoAdd");$("#phDel").hidden=true};
+  const del=$("#eDel");if(del)del.onclick=async()=>{if(!confirm(t("e.delQ")))return;try{await api("admin/items/"+E.id,{method:"DELETE"});S.items=null;S.ed=null;S.sum=null;loadSum().catch(()=>{});location.hash="items"}catch(x){toast(errText(x),true)}};
+  $("#edForm").onsubmit=e=>{e.preventDefault();saveItem()};
+}
+function photoTag(){const E=S.ed,src=E.newImg||E.img;return src?`<img class="big" src="${src}" alt="">`:`<span class="big">${ico("img")}</span>`}
+function combos(){const E=S.ed,cs=E.colors.length?E.colors:[""],ss=E.sizes.length?E.sizes:[""];const out=[];cs.forEach(c=>ss.forEach(s=>out.push({color:c,size:s})));return out}
+function drawVariants(){
+  const E=S.ed;
+  const chip=(v,w,i)=>`<button type="button" class="chip" data-rm="${w}${i}" aria-label="${esc(v)} ✕">${esc(v)}${ico("x")}</button>`;
+  $("#cChips").innerHTML=E.colors.map((v,i)=>chip(v,"c",i)).join("");
+  $("#sChips").innerHTML=E.sizes.map((v,i)=>chip(v,"s",i)).join("");
+  $("#presets").innerHTML=E.sizes.length?"":[["XS","S","M","L","XL"],["36","37","38","39","40","41","42","43","44","45"]].map(p=>`<button type="button" data-preset="${p.join(",")}">${ico("plus")} ${p[0]} – ${p[p.length-1]}</button>`).join("");
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const w=b.dataset.rm[0],i=+b.dataset.rm.slice(1);(w==="c"?E.colors:E.sizes).splice(i,1);drawVariants()});
+  document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{E.sizes=b.dataset.preset.split(",");drawVariants()});
+  document.querySelectorAll("#presets .ico").forEach(i=>{i.style.width="14px";i.style.height="14px";i.style.verticalAlign="-2px"});
+  const row=(c,s,label)=>{const k=c+"|"+s;return `<div class="vrow"><span class="vl">${esc(label)}</span><span class="step" data-k="${esc(k)}"><button type="button" data-d="-1" aria-label="−1">${ico("minus")}</button><input type="number" inputmode="numeric" min="0" value="${E.qty[k]||0}" aria-label="${esc(label)}"><button type="button" data-d="1" aria-label="+1">${ico("plus")}</button></span></div>`};
+  let h="";
+  if(!E.colors.length&&!E.sizes.length)h=row("","",t("e.qty"));
+  else if(!E.colors.length)h=E.sizes.map(s=>row("",s,s)).join("");
+  else if(!E.sizes.length)h=E.colors.map(c=>row(c,"",c)).join("");
+  else h=E.colors.map(c=>`<div class="grp"><h3>${esc(c)}</h3>${E.sizes.map(s=>row(c,s,s)).join("")}</div>`).join("");
+  const mx=$("#matrix");mx.innerHTML=h;
+  mx.querySelectorAll(".step").forEach(st=>{const k=st.dataset.k,inp=st.querySelector("input");
+    st.querySelectorAll("button").forEach(b=>b.onclick=()=>{E.qty[k]=Math.max(0,(+inp.value||0)+ +b.dataset.d);inp.value=E.qty[k]});
+    inp.oninput=()=>{E.qty[k]=Math.max(0,Math.round(+inp.value)||0)};inp.onfocus=()=>inp.select()});
+}
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const s=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    return c.toDataURL("image/jpeg",.82)}finally{URL.revokeObjectURL(url)}
+}
+async function saveItem(){
+  const E=S.ed,err=$("#edErr"),btn=$("#eSave");err.textContent="";
+  if(!E.name.trim()){err.textContent=t("e.needName");$("#eName").focus();return}
+  const price=Math.round(parseFloat(String(E.price).replace(/\s/g,"").replace(",","."))*100)||0;
+  const body={name:E.name.trim(),price_cents:price,ref:E.ref,description:E.desc,active:E.active,variants:combos().map(v=>({...v,qty:E.qty[v.color+"|"+v.size]||0}))};
+  btn.disabled=true;
+  try{
+    let id=E.id;
+    if(id)await api("admin/items/"+id,{method:"PUT",body});else id=(await api("admin/items",{method:"POST",body})).id;
+    if(E.newImg)await api(`admin/items/${id}/image`,{method:"PUT",body:{dataUrl:E.newImg}});
+    else if(E.dropImg)await api(`admin/items/${id}/image`,{method:"DELETE"});
+    S.items=null;S.ed=null;S.open=id;loadSum().catch(()=>{});toast(t("e.saved"));location.hash="items";
+  }catch(x){err.textContent=errText(x)}
+  finally{btn.disabled=false}
+}
+
+/* ---------- labels ---------- */
+async function renderLabels(m){
+  await loadItems();
+  const only=location.hash.split("/")[1];
+  const sel=new Set(only?[only]:S.items.filter(i=>i.active).map(i=>i.id));
+  m.innerHTML=`<a class="back" href="#items">${ico("left")}${t("e.back")}</a>
+  <div class="head"><h1>${t("l.title")}</h1></div>
+  ${S.items.length?`<p class="hint" style="margin:-8px 0 14px">${t("l.d")}</p>
+  <div class="panel"><label class="pick"><input type="checkbox" id="lAll"><span>${t("l.all")}</span></label>
+  ${S.items.map(i=>`<label class="pick"><input type="checkbox" data-pick="${i.id}" ${sel.has(i.id)?"checked":""}><span>${esc(i.name)}</span></label>`).join("")}</div>
+  <button class="btn btn-p btn-w" id="lPrint"></button>`:`<p class="empty">${t("l.none")}</p>`}`;
+  if(!S.items.length)return;
+  const upd=()=>{const n=sel.size;$("#lPrint").textContent=t("l.print",{n});$("#lPrint").disabled=!n;$("#lAll").checked=n===S.items.length};
+  m.querySelectorAll("[data-pick]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.pick):sel.delete(c.dataset.pick);upd()});
+  $("#lAll").onchange=e=>{m.querySelectorAll("[data-pick]").forEach(c=>{c.checked=e.target.checked;c.checked?sel.add(c.dataset.pick):sel.delete(c.dataset.pick)});upd()};
+  $("#lPrint").onclick=()=>{const items=S.items.filter(i=>sel.has(i.id));
+    $("#print").innerHTML=items.map(i=>`<div class="lab"><div class="qr">${window.SSQR(location.origin+"/i/"+i.id)}</div><div class="tx"><span class="shop">${esc(S.shop.name)}</span><span class="nm">${esc(i.name)}</span>${i.price_cents?`<span class="pr">${money(i.price_cents)}</span>`:""}<span class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>${esc(t("l.scan"))}</span></div></div>`).join("");
+    window.print()};
+  upd();
+}
+
+/* ---------- reservations ---------- */
+async function renderRes(m){
+  if(!S.res){loading(m);S.res=(await api("admin/reservations")).reservations}
+  const open=r=>r.status==="new"||r.status==="ready";
+  const list=S.rf==="open"?S.res.filter(open):S.res;
+  const tagC={new:"t-new",ready:"t-ok",collected:"t-mute",cancelled:"t-mute",expired:"t-mute"};
+  m.innerHTML=`<div class="head"><h1>${t("n.res")}</h1><div class="seg" style="min-width:200px"><button data-rf="open" class="${S.rf==="open"?"on":""}">${t("r.open")}</button><button data-rf="all" class="${S.rf==="all"?"on":""}">${t("r.all")}</button></div></div>
+  <div class="cards">${list.length?list.map(r=>`
+    <div class="card ${open(r)?"":"dim"}">
+      <div class="hd"><div><div class="nm">${esc(r.item_name)}</div><div class="sub">${esc(r.variant_label||t("oneSize"))} · ${ago(r.created_at)}</div></div><span class="tag ${tagC[r.status]||"t-mute"}">${t("r.s."+r.status)}</span></div>
+      <span class="code" aria-label="${esc(t("r.code"))}">${esc(r.code)}</span>
+      <div class="who">${esc(r.customer_name)} · <a href="tel:${esc(r.customer_phone.replace(/[^\d+]/g,""))}">${esc(r.customer_phone)}</a></div>
+      ${open(r)?`<div class="sub">${t("r.until",{t:when(r.hold_until)})}</div>
+      <div class="acts">${r.status==="new"?`<button class="btn btn-p btn-s" data-rs="${r.id}:ready">${t("r.ready")}</button>`:""}<button class="btn ${r.status==="ready"?"btn-p":"btn-g"} btn-s" data-rs="${r.id}:collected">${t("r.collected")}</button><a class="btn btn-g btn-s" href="tel:${esc(r.customer_phone.replace(/[^\d+]/g,""))}">${ico("phone")}${t("r.call")}</a><button class="btn btn-d btn-s" data-rs="${r.id}:cancelled">${t("r.cancel")}</button></div>`:""}
+    </div>`).join(""):`<p class="empty">${t(S.rf==="open"&&S.res.length?"r.noneOpen":"r.none")}</p>`}</div>`;
+  m.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{S.rf=b.dataset.rf;renderRes(m)});
+  m.querySelectorAll("[data-rs]").forEach(b=>b.onclick=async()=>{const [id,status]=b.dataset.rs.split(":");
+    if(status==="cancelled"&&!confirm(t("r.cancelQ")))return;
+    b.disabled=true;try{await api("admin/reservations/"+id,{method:"PATCH",body:{status}});const r=S.res.find(x=>x.id===id);r.status=status;if(status==="cancelled")S.items=null;renderRes(m);loadSum().catch(()=>{})}catch(x){b.disabled=false;toast(errText(x),true)}});
+}
+
+/* ---------- questions ---------- */
+async function renderMsg(m){
+  if(!S.msg){loading(m);S.msg=(await api("admin/messages")).messages}
+  const order={new:0,answered:1,done:2};
+  const list=[...S.msg].sort((a,b)=>(order[a.status]-order[b.status])||(b.created_at>a.created_at?1:-1));
+  const tagC={new:"t-new",answered:"t-ok",done:"t-mute"};
+  m.innerHTML=`<div class="head"><h1>${t("n.msg")}</h1></div>
+  ${list.length?`<p class="hint" style="margin:-8px 0 14px">${t("m.note")}</p>`:""}
+  <div class="cards">${list.length?list.map(q=>`
+    <div class="card ${q.status==="done"?"dim":""}">
+      <div class="hd"><div><div class="nm">${esc(t("m.about",{item:q.item_name}))}</div><div class="sub">${esc(q.customer_name||t("m.anon"))}${q.contact?" · "+esc(q.contact):""} · ${ago(q.created_at)}</div></div><span class="tag ${tagC[q.status]}">${t("m.s."+q.status)}</span></div>
+      <div class="q">${esc(q.body)}</div>
+      ${q.reply?`<div class="a"><small>${t("m.you")}</small>${esc(q.reply)}</div>`:`
+      <form class="rep" data-id="${q.id}"><label class="sr" for="r${q.id}">${t("m.ph")}</label><textarea class="in" id="r${q.id}" placeholder="${esc(t("m.ph"))}" maxlength="1000" style="margin-top:10px;min-height:70px"></textarea>
+      <div class="acts"><button class="btn btn-p btn-s">${t("m.send")}</button>${q.status==="new"?`<button type="button" class="btn btn-g btn-s" data-done="${q.id}">${t("m.done")}</button>`:""}</div></form>`}
+      ${q.reply&&q.status!=="done"?`<div class="acts"><button type="button" class="btn btn-g btn-s" data-done="${q.id}">${t("m.done")}</button></div>`:""}
+    </div>`).join(""):`<p class="empty">${t("m.none")}</p>`}</div>`;
+  m.querySelectorAll("form.rep").forEach(f=>f.onsubmit=async e=>{e.preventDefault();const id=f.dataset.id,ta=f.querySelector("textarea"),reply=ta.value.trim();if(!reply){ta.focus();return}
+    const b=f.querySelector(".btn-p");b.disabled=true;try{await api(`admin/messages/${id}/reply`,{method:"POST",body:{reply}});const q=S.msg.find(x=>x.id===id);q.reply=reply;q.status="answered";renderMsg(m);loadSum().catch(()=>{})}catch(x){b.disabled=false;toast(errText(x),true)}});
+  m.querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{const id=b.dataset.done;try{await api("admin/messages/"+id,{method:"PATCH",body:{status:"done"}});S.msg.find(x=>x.id===id).status="done";renderMsg(m);loadSum().catch(()=>{})}catch(x){toast(errText(x),true)}});
+}
+
+/* ---------- push ---------- */
+function u8(b64){const p="=".repeat((4-b64.length%4)%4),s=atob((b64+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(s,c=>c.charCodeAt(0))}
+async function pushState(){
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))return "unsupported";
+  if(Notification.permission==="denied")return "denied";
+  try{const reg=await navigator.serviceWorker.getRegistration("/");const sub=reg&&await reg.pushManager.getSubscription();return sub?"on":"off"}catch(_){return "off"}
+}
+async function pushOn(){
+  try{
+    const perm=await Notification.requestPermission();if(perm!=="granted"){toast(t("s.pushDenied"),true);return false}
+    await navigator.serviceWorker.register("/admin-sw.js");const reg=await navigator.serviceWorker.ready;
+    const {key}=await api("admin/push/key");
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});
+    await api("admin/push/subscribe",{method:"POST",body:{endpoint:sub.endpoint}});
+    toast(t("s.pushOn"));return true;
+  }catch(e){toast(e instanceof ApiErr?errText(e):t("s.pushBrave"),true);return false}
+}
+async function pushOff(){
+  try{const reg=await navigator.serviceWorker.getRegistration("/");const sub=reg&&await reg.pushManager.getSubscription();
+    if(sub){await api("admin/push/unsubscribe",{method:"POST",body:{endpoint:sub.endpoint}}).catch(()=>{});await sub.unsubscribe()}}catch(_){}
+}
+
+/* ---------- settings ---------- */
+const TILLS=[["sumup","SumUp"],["lightspeed","Lightspeed"],["zettle","Zettle"],["other",null],["",null]];
+async function renderSet(m){
+  const sh=S.shop,push=await pushState();
+  m.innerHTML=`<div class="head"><h1>${t("n.set")}</h1></div>
+  <form class="panel" id="shopF" novalidate>
+    <h2>${t("s.shop")}</h2>
+    <label class="lbl" for="sName">${t("s.name")}</label><input class="in" id="sName" value="${esc(sh.name)}" maxlength="80">
+    <label class="lbl" for="sAddr">${t("s.address")}</label><input class="in" id="sAddr" value="${esc(sh.address)}" maxlength="160" autocomplete="street-address">
+    <div class="row2"><div><label class="lbl" for="sPhone">${t("s.phone")}</label><input class="in" id="sPhone" value="${esc(sh.phone)}" maxlength="40" type="tel" autocomplete="tel"></div>
+    <div><label class="lbl" for="sHold">${t("s.hold")}</label><select class="in" id="sHold">${[1,2,4,8,24,48].map(h=>`<option value="${h}" ${h===sh.hold_hours?"selected":""}>${h} ${t("s.h")}</option>`).join("")}</select></div></div>
+    <label class="lbl" for="sHours">${t("s.hours")}</label><input class="in" id="sHours" value="${esc(sh.hours)}" maxlength="200" placeholder="${esc(t("s.hoursPh"))}">
+    <button class="btn btn-p" style="margin-top:16px">${t("s.save")}</button>
+  </form>
+
+  <div class="panel">
+    <h2>${t("s.alerts")}</h2>
+    <div class="opt"><div class="tx"><b>${t("s.aAdmin")}</b><span>${t("s.aAdminD")}</span></div><span class="on-tag">${t("s.always")}</span></div>
+    <div class="opt"><div class="tx"><b>${t("s.aEmail")}</b><span>${esc(t("s.aEmailD",{email:sh.email}))}</span>${S.emailOn?"":`<span class="note">${t("s.aEmailOff")}</span>`}</div><input type="checkbox" class="tog" id="sMail" ${sh.email_alerts?"checked":""} aria-label="${esc(t("s.aEmail"))}"></div>
+    <div class="opt"><div class="tx"><b>${t("s.aPush")}</b><span>${push==="on"?t("s.pushOn"):push==="off"?t("s.pushOff"):""}</span>${push==="unsupported"?`<span class="note">${t("s.pushUnsup")}</span>`:push==="denied"?`<span class="note">${t("s.pushDenied")}</span>`:""}
+      ${push==="on"?`<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-g btn-s" id="pTest">${t("s.pushTest")}</button><button class="btn btn-g btn-s" id="pOff">${t("s.pushOffB")}</button></div>`:""}</div>
+      ${push==="off"?`<button class="btn btn-p btn-s" id="pOn">${t("s.pushOnB")}</button>`:""}</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>${t("s.till")}</h2><span class="soon">${t("s.soon")}</span></div>
+    <p class="hint" style="margin-top:2px">${t("s.tillD")}</p>
+    <label class="lbl">${t("s.tillQ")}</label>
+    <div class="tills">${TILLS.map(([v,n])=>`<label><input type="radio" name="till" value="${v}" ${(sh.till_provider||"")===v?"checked":""}><span>${n||t(v?"s.tillOther":"s.tillNone")}</span></label>`).join("")}</div>
+  </div>
+
+  <form class="panel" id="passF" novalidate>
+    <h2>${t("s.account")}</h2>
+    <p class="hint" style="margin-top:2px">${esc(sh.email)}</p>
+    <input type="email" value="${esc(sh.email)}" autocomplete="username" hidden>
+    <label class="lbl" for="pCur">${t("s.passCur")}</label><input class="in" id="pCur" type="password" autocomplete="current-password">
+    <label class="lbl" for="pNew">${t("s.passNew")}</label><input class="in" id="pNew" type="password" autocomplete="new-password" minlength="8">
+    <p class="hint">${t("a.passHint")}</p>
+    <p class="err" id="passErr" role="alert"></p>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-g">${t("s.passB")}</button><button type="button" class="btn btn-d" data-logout>${ico("out")}${t("out")}</button></div>
+  </form>`;
+
+  const save=async(extra,msg)=>{const body={...S.shop,...extra};await api("admin/me",{method:"PUT",body});Object.assign(S.shop,extra);if(msg)toast(msg)};
+  $("#shopF").onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;
+    try{await save({name:$("#sName").value.trim()||sh.name,address:$("#sAddr").value.trim(),phone:$("#sPhone").value.trim(),hours:$("#sHours").value.trim(),hold_hours:+$("#sHold").value},t("e.saved"));$("#shopName").textContent=S.shop.name}catch(x){toast(errText(x),true)}finally{b.disabled=false}};
+  $("#sMail").onchange=async e=>{try{await save({email_alerts:e.target.checked?1:0},t("e.saved"))}catch(x){e.target.checked=!e.target.checked;toast(errText(x),true)}};
+  m.querySelectorAll("input[name=till]").forEach(r=>r.onchange=async()=>{const v=r.value;try{await save({till_provider:v});const nm=(TILLS.find(x=>x[0]===v)||[])[1];toast(v&&v!=="other"&&nm?t("s.tillThanks",{p:nm}):t("e.saved"))}catch(x){toast(errText(x),true)}});
+  const on=$("#pOn");if(on)on.onclick=async()=>{on.disabled=true;await pushOn();renderSet(m)};
+  const off=$("#pOff");if(off)off.onclick=async()=>{await pushOff();renderSet(m)};
+  const ts=$("#pTest");if(ts)ts.onclick=async()=>{ts.disabled=true;try{await api("admin/push/test",{method:"POST"});toast(t("s.pushSent"))}catch(x){toast(errText(x),true)}finally{ts.disabled=false}};
+  $("#passF").onsubmit=async e=>{e.preventDefault();const er=$("#passErr");er.textContent="";const cur=$("#pCur").value,nx=$("#pNew").value;
+    if(nx.length<8){er.textContent=t("err.weak_password");return}
+    try{await api("admin/password",{method:"POST",body:{current:cur,next:nx}});$("#pCur").value=$("#pNew").value="";toast(t("s.passOk"))}catch(x){er.textContent=errText(x)}};
+}
+
+boot();
+</script>
+</body>
+</html>

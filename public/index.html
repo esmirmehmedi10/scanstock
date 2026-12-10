@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .langs button{border:0;background:none;color:var(--muted);font:700 13px Manrope,sans-serif;min-width:38px;min-height:34px;padding:0 8px;border-radius:99px;cursor:pointer}
 .langs button.on{background:var(--ink);color:var(--bg)}
 .nav .btn{padding:10px 16px;font-size:14px}
-@media (max-width:900px){.links{display:none}}@media (max-width:520px){.nav .btn{display:none}}
+@media (max-width:900px){.links{display:none}}@media (max-width:520px){.nav .btn-primary{display:none}}.btn-login{padding:0 16px;min-height:40px;font-size:14.5px}.btn-login svg{display:none}@media (max-width:520px){.btn-login{padding:0;width:40px}.btn-login span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.btn-login svg{display:block;width:20px;height:20px;flex:none}.langs button{min-width:30px;padding:0 4px}.right{gap:6px}}
 </style>
 <header>
   <div class="wrap nav">
@@ -53,6 +53,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
     </nav>
     <div class="right">
       <div class="langs" id="langs" role="group" aria-label="Language"></div>
+      <a class="btn btn-ghost btn-login" href="/admin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-i="nav.login"></span></a>
       <a class="btn btn-primary" href="demo.html" data-i="nav.demo"></a>
     </div>
   </div>
@@ -254,11 +255,11 @@ form .btn{width:100%;margin-top:18px}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot a{font-weight:700;text-decoration:none;color:var(--ink)}
 </style>
-<footer><div class="wrap foot"><span data-i="footer"></span><a href="demo.html" data-i="nav.demo"></a></div></footer>
+<footer><div class="wrap foot"><span data-i="footer"></span><span><a href="/admin" data-i="nav.login"></a> · <a href="demo.html" data-i="nav.demo"></a></span></div></footer>
 
 <script>
 const T={
-fr:{"nav.how":"Comment ça marche","nav.shops":"Pour les commerçants","nav.pricing":"Tarif","nav.faq":"FAQ","nav.demo":"Essayer la démo",
+fr:{"nav.login":"Connexion","nav.how":"Comment ça marche","nav.shops":"Pour les commerçants","nav.pricing":"Tarif","nav.faq":"FAQ","nav.demo":"Essayer la démo",
 "hero.title":"Votre vitrine <em>répond</em> à vos clients.","hero.sub":"Un QR code sous chaque article. Vos clients le scannent, voient les tailles en stock, réservent ou vous posent une question, même quand vous êtes fermé. Sans application à télécharger.","hero.cta1":"Essayer la démo","hero.cta2":"Accès anticipé","hero.note":"Pour les commerces indépendants du Luxembourg · Prêt en 10 minutes","ph.left":"{n} restants",
 "ph.item":"Manteau en laine","ph.left3":"3 restants","ph.last":"Dernier","ph.out":"Épuisé","ph.reserve":"Réserver jusqu'à 18h","ph.notif":"Nouvelle réservation · Taille M",
 "how.title":"Trois étapes, zéro application",
@@ -270,7 +271,7 @@ fr:{"nav.how":"Comment ça marche","nav.shops":"Pour les commerçants","nav.pric
 "faq.title":"Questions fréquentes","q1":"Mes clients doivent-ils télécharger une application ?","a1":"Non. Ils scannent le QR code avec l'appareil photo de leur téléphone et la page s'ouvre aussitôt.","q2":"Et si le stock affiché n'est pas juste ?","a2":"Vous le mettez à jour en un geste à chaque vente. Et vos clients peuvent toujours vous poser une question.","q3":"Faut-il un logiciel de caisse ?","a3":"Non. Vous gérez à la main le stock de votre vitrine et de vos meilleures ventes. La connexion aux caisses est prévue.","q4":"Est-ce adapté à mon commerce ?","a4":"Idéal pour les vêtements, chaussures, accessoires, jouets et boutiques cadeaux : partout où l'on demande « vous l'avez en… ? ».",
 "su.title":"Faites partie des premiers commerces au Luxembourg","su.d":"Laissez vos coordonnées, nous vous contactons pour installer votre boutique ensemble.","su.shop":"Nom du commerce","su.email":"E-mail","su.type":"Type de commerce","su.types":["Vêtements","Chaussures","Accessoires","Jouets et cadeaux","Autre"],"su.city":"Localité","su.submit":"Demander l'accès","su.ok":"Merci ! Nous vous contactons très bientôt.","su.req":"Indiquez le nom du commerce et un e-mail valide.","su.net":"Envoi impossible pour le moment. Réessayez dans un instant.","su.sending":"Envoi…","su.priv":"Vos coordonnées servent uniquement à vous contacter au sujet de ScanStock.",
 "footer":"© 2026 ScanStock · Conçu au Luxembourg"},
-en:{"nav.how":"How it works","nav.shops":"For shops","nav.pricing":"Pricing","nav.faq":"FAQ","nav.demo":"Try the demo",
+en:{"nav.login":"Log in","nav.how":"How it works","nav.shops":"For shops","nav.pricing":"Pricing","nav.faq":"FAQ","nav.demo":"Try the demo",
 "hero.title":"Your shop window <em>answers</em> your customers.","hero.sub":"A QR code under every item. Customers scan it, see which sizes are in stock, reserve it or ask you a question, even when you're closed. No app to download.","hero.cta1":"Try the demo","hero.cta2":"Get early access","hero.note":"For independent shops in Luxembourg · Set up in 10 minutes","ph.left":"{n} left",
 "ph.item":"Wool blend coat","ph.left3":"3 left","ph.last":"Last one","ph.out":"Sold out","ph.reserve":"Reserve until 18:00","ph.notif":"New reservation · Size M",
 "how.title":"Three steps, zero apps",
@@ -282,7 +283,7 @@ en:{"nav.how":"How it works","nav.shops":"For shops","nav.pricing":"Pricing","na
 "faq.title":"Questions","q1":"Do my customers need to download an app?","a1":"No. They scan the QR code with their phone camera and the page opens straight away.","q2":"What if the stock shown is wrong?","a2":"You update it in one tap whenever something sells. And customers can always send you a question instead.","q3":"Do I need a till system?","a3":"No. You manage stock by hand for your window and bestsellers. Connecting to till systems is planned.","q4":"Does it suit my kind of shop?","a4":"It's ideal for clothing, shoes, accessories, toys and gift shops: anywhere customers ask \"do you have it in…?\".",
 "su.title":"Be one of the first shops in Luxembourg","su.d":"Leave your details and we'll get in touch to set up your shop together.","su.shop":"Shop name","su.email":"Email","su.type":"Type of shop","su.types":["Clothing","Shoes","Accessories","Toys and gifts","Other"],"su.city":"Town","su.submit":"Request access","su.ok":"Thank you! We'll be in touch very soon.","su.req":"Enter the shop name and a valid email.","su.net":"Couldn't send right now. Try again in a moment.","su.sending":"Sending…","su.priv":"We only use your details to contact you about ScanStock.",
 "footer":"© 2026 ScanStock · Made in Luxembourg"},
-de:{"nav.how":"So funktioniert's","nav.shops":"Für Händler","nav.pricing":"Preis","nav.faq":"FAQ","nav.demo":"Demo testen",
+de:{"nav.login":"Anmelden","nav.how":"So funktioniert's","nav.shops":"Für Händler","nav.pricing":"Preis","nav.faq":"FAQ","nav.demo":"Demo testen",
 "hero.title":"Ihr Schaufenster <em>antwortet</em> Ihren Kunden.","hero.sub":"Ein QR-Code unter jedem Artikel. Kunden scannen ihn, sehen die verfügbaren Größen, reservieren oder stellen Ihnen eine Frage, auch wenn Sie geschlossen haben. Ohne App-Download.","hero.cta1":"Demo testen","hero.cta2":"Früher Zugang","hero.note":"Für unabhängige Geschäfte in Luxemburg · In 10 Minuten eingerichtet","ph.left":"{n} übrig",
 "ph.item":"Wollmantel","ph.left3":"3 übrig","ph.last":"Letztes Stück","ph.out":"Ausverkauft","ph.reserve":"Bis 18 Uhr reservieren","ph.notif":"Neue Reservierung · Größe M",
 "how.title":"Drei Schritte, keine App",
@@ -294,7 +295,7 @@ de:{"nav.how":"So funktioniert's","nav.shops":"Für Händler","nav.pricing":"Pre
 "faq.title":"Häufige Fragen","q1":"Müssen meine Kunden eine App herunterladen?","a1":"Nein. Sie scannen den QR-Code mit der Handykamera, und die Seite öffnet sich sofort.","q2":"Was, wenn der angezeigte Bestand nicht stimmt?","a2":"Sie aktualisieren ihn bei jedem Verkauf mit einem Tipp. Und Kunden können Ihnen jederzeit eine Frage schicken.","q3":"Brauche ich ein Kassensystem?","a3":"Nein. Den Bestand für Schaufenster und Bestseller pflegen Sie von Hand. Eine Anbindung an Kassensysteme ist geplant.","q4":"Passt das zu meinem Geschäft?","a4":"Ideal für Mode, Schuhe, Accessoires, Spielwaren und Geschenkläden: überall, wo Kunden fragen „Haben Sie das in …?“.",
 "su.title":"Gehören Sie zu den ersten Geschäften in Luxemburg","su.d":"Hinterlassen Sie Ihre Daten. Wir melden uns und richten Ihr Geschäft gemeinsam mit Ihnen ein.","su.shop":"Name des Geschäfts","su.email":"E-Mail","su.type":"Art des Geschäfts","su.types":["Mode","Schuhe","Accessoires","Spielwaren und Geschenke","Andere"],"su.city":"Ort","su.submit":"Zugang anfragen","su.ok":"Danke! Wir melden uns sehr bald.","su.req":"Bitte Namen des Geschäfts und eine gültige E-Mail angeben.","su.net":"Senden gerade nicht möglich. Bitte gleich noch einmal versuchen.","su.sending":"Wird gesendet…","su.priv":"Wir nutzen Ihre Daten nur, um Sie zu ScanStock zu kontaktieren.",
 "footer":"© 2026 ScanStock · Entwickelt in Luxemburg"},
-pt:{"nav.how":"Como funciona","nav.shops":"Para lojistas","nav.pricing":"Preço","nav.faq":"FAQ","nav.demo":"Experimentar a demo",
+pt:{"nav.login":"Entrar","nav.how":"Como funciona","nav.shops":"Para lojistas","nav.pricing":"Preço","nav.faq":"FAQ","nav.demo":"Experimentar a demo",
 "hero.title":"A sua montra <em>responde</em> aos seus clientes.","hero.sub":"Um código QR em cada artigo. Os clientes digitalizam-no, veem os tamanhos em stock, reservam ou fazem-lhe uma pergunta, mesmo com a loja fechada. Sem aplicação para descarregar.","hero.cta1":"Experimentar a demo","hero.cta2":"Acesso antecipado","hero.note":"Para lojas independentes no Luxemburgo · Pronto em 10 minutos","ph.left":"Restam {n}",
 "ph.item":"Casaco de lã","ph.left3":"Restam 3","ph.last":"Último","ph.out":"Esgotado","ph.reserve":"Reservar até às 18h","ph.notif":"Nova reserva · Tamanho M",
 "how.title":"Três passos, nenhuma aplicação",
@@ -325,7 +326,7 @@ function apply(){
   document.querySelectorAll("[data-h]").forEach(el=>{el.innerHTML=t[el.dataset.h]});
   const sel=document.getElementById("type"),cur=sel.selectedIndex;sel.innerHTML=t["su.types"].map((x,i)=>`<option value="${i}">${x}</option>`).join("");if(cur>0)sel.selectedIndex=cur;
   document.getElementById("langs").innerHTML=LANGS.map(l=>`<button data-l="${l}" class="${l===lang?"on":""}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
-  document.querySelectorAll('a[href^="demo.html"]').forEach(a=>a.setAttribute("href","demo.html?lang="+lang));
+  document.querySelectorAll('a[href^="demo.html"]').forEach(a=>a.setAttribute("href","demo.html?lang="+lang));document.querySelectorAll('a[href^="/admin"]').forEach(a=>a.setAttribute("href","/admin?lang="+lang));
   renderMini();
   const m=document.getElementById("msg");if(m.dataset.k)m.textContent=t[m.dataset.k];
 }
