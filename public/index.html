@@ -116,9 +116,9 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .head{max-width:640px;margin-bottom:44px}.head h2{font-size:clamp(30px,4vw,44px);font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .step{border-top:2px solid var(--ink);padding-top:20px}
-.num{font-family:"Instrument Serif",serif;font-style:italic;font-size:56px;line-height:1;color:var(--accent);margin-bottom:14px}
+.num{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;margin-bottom:16px}
 .step h3{font-size:21px;font-weight:800;margin-bottom:8px}.step p{margin:0;color:var(--muted);font-size:16px;max-width:34ch}
-@media (max-width:820px){.steps{grid-template-columns:1fr;gap:0}.step{display:grid;grid-template-columns:56px 1fr;column-gap:14px;padding:20px 0;border-top:1px solid var(--line)}.step:first-child{border-top:2px solid var(--ink)}.num{font-size:44px;grid-row:span 2;margin:0}}
+@media (max-width:820px){.steps{grid-template-columns:1fr;gap:0}.step{display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}.step:first-child{border-top:2px solid var(--ink)}.num{grid-row:span 2;margin:0}}
 </style>
 <section class="how" id="how">
   <div class="wrap">
