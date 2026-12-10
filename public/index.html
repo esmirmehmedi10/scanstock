@@ -6,6 +6,11 @@
 <title>ScanStock</title>
 <meta name="claude:search" content="Landing page for ScanStock, a QR code service for independent shops: customers scan a code under an item in the window to see which sizes are in stock, reserve it or ask a question, with no app. The page explains how it works, the benefits for shop owners, a single monthly price, FAQs and an early-access sign-up form, in French, English, German and Portuguese. Warm cream and deep green startup landing page look.">
 <meta name="description" content="ScanStock : un QR code sous chaque article. Vos clients voient les tailles en stock, réservent ou vous posent une question, même quand vous êtes fermé.">
+<meta property="og:title" content="ScanStock">
+<meta property="og:description" content="Un QR code sous chaque article : vos clients voient le stock, réservent ou vous posent une question, même quand vous êtes fermé.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f5a4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5a4a'/%3E%3Cpath d='M8 13V8h5M19 8h5v5M24 19v5h-5M13 24H8v-5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5' fill='%23e39a35'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -16,9 +21,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--accent);letter-spacing:0}
-.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:14px 22px;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}.btn:active{transform:scale(.98)}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+::selection{background:var(--accent);color:var(--accent-ink)}input,select{caret-color:var(--accent);accent-color:var(--accent)}:focus-visible{outline:2.5px solid var(--warm);outline-offset:3px;border-radius:6px}h1,h2{text-wrap:balance}p{text-wrap:pretty}
 section{padding:84px 0}@media (max-width:700px){section{padding:60px 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -32,7 +37,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .links{display:flex;gap:26px;font-size:15px;font-weight:600}.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
 .right{display:flex;align-items:center;gap:10px}
 .langs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
-.langs button{border:0;background:none;color:var(--muted);font:700 12px Manrope,sans-serif;padding:6px 9px;border-radius:99px;cursor:pointer}
+.langs button{border:0;background:none;color:var(--muted);font:700 13px Manrope,sans-serif;min-width:38px;min-height:34px;padding:0 8px;border-radius:99px;cursor:pointer}
 .langs button.on{background:var(--ink);color:var(--bg)}
 .nav .btn{padding:10px 16px;font-size:14px}
 @media (max-width:900px){.links{display:none}}@media (max-width:520px){.nav .btn{display:none}}
@@ -59,8 +64,8 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .hero h1{font-size:clamp(40px,6vw,68px);font-weight:800}
 .hero p.sub{font-size:19px;color:var(--muted);max-width:540px;margin:22px 0 30px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.note{font-size:14px;color:var(--muted);margin-top:18px;display:flex;align-items:center;gap:8px}
-.note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.note{font-size:14px;color:var(--muted);margin-top:18px;display:flex;align-items:flex-start;gap:8px}
+.note::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--ok)}
 .stage{position:relative;display:flex;justify-content:center;padding:20px 0}
 .blob{position:absolute;inset:8% 4%;background:var(--accent-soft);border-radius:42% 58% 55% 45%/50% 45% 55% 50%}
 .phone{position:relative;width:268px;background:var(--card);border:1px solid var(--line);border-radius:38px;padding:14px;box-shadow:0 30px 60px -25px rgba(20,40,30,.35);transform:rotate(-3deg)}
@@ -74,12 +79,11 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .toast{position:absolute;right:-4%;top:10%;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);animation:pop 4s ease-in-out infinite}
 .toast i{width:8px;height:8px;border-radius:50%;background:var(--warm);display:block}
 @keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.stage{margin-top:10px}.tag{left:2%}.toast{right:2%}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.stage{margin-top:10px;padding-bottom:56px}.tag{left:4%;bottom:0;transform:rotate(-8deg) scale(.85)}.toast{right:2%}}
 </style>
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker" data-i="hero.kicker"></span>
       <h1 data-h="hero.title"></h1>
       <p class="sub" data-i="hero.sub"></p>
       <div class="ctas">
@@ -110,15 +114,15 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 <style>
 .how{background:var(--bg2)}
 .head{max-width:640px;margin-bottom:44px}.head h2{font-size:clamp(30px,4vw,44px);font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
-.num{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:18px}
-.step h3{font-size:20px;font-weight:800;margin-bottom:8px}.step p{margin:0;color:var(--muted);font-size:16px}
-@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.step{border-top:2px solid var(--ink);padding-top:20px}
+.num{font-family:"Instrument Serif",serif;font-style:italic;font-size:56px;line-height:1;color:var(--accent);margin-bottom:14px}
+.step h3{font-size:21px;font-weight:800;margin-bottom:8px}.step p{margin:0;color:var(--muted);font-size:16px;max-width:34ch}
+@media (max-width:820px){.steps{grid-template-columns:1fr;gap:0}.step{display:grid;grid-template-columns:56px 1fr;column-gap:14px;padding:20px 0;border-top:1px solid var(--line)}.step:first-child{border-top:2px solid var(--ink)}.num{font-size:44px;grid-row:span 2;margin:0}}
 </style>
 <section class="how" id="how">
   <div class="wrap">
-    <div class="head"><span class="kicker" data-i="how.kicker"></span><h2 data-i="how.title"></h2></div>
+    <div class="head"><h2 data-i="how.title"></h2></div>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3 data-i="s1.t"></h3><p data-i="s1.d"></p></div>
       <div class="step"><div class="num">2</div><h3 data-i="s2.t"></h3><p data-i="s2.d"></p></div>
@@ -128,15 +132,15 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 </section>
 
 <style>
-.bens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.ben{display:flex;gap:18px;padding:26px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
+.bens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.ben{display:flex;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
 .ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .ben h3{font-size:19px;font-weight:800;margin-bottom:6px}.ben p{margin:0;color:var(--muted);font-size:16px}
-@media (max-width:760px){.bens{grid-template-columns:1fr}}
+@media (max-width:760px){.bens{grid-template-columns:1fr}.ben{padding:20px 0}}
 </style>
 <section id="benefits">
   <div class="wrap">
-    <div class="head"><span class="kicker" data-i="ben.kicker"></span><h2 data-i="ben.title"></h2></div>
+    <div class="head"><h2 data-i="ben.title"></h2></div>
     <div class="bens">
       <div class="ben"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><div><h3 data-i="b1.t"></h3><p data-i="b1.d"></p></div></div>
       <div class="ben"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3 data-i="b2.t"></h3><p data-i="b2.d"></p></div></div>
@@ -148,14 +152,14 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 
 <style>
 .owner{background:var(--ink);color:var(--bg)}
-.owner .kicker{color:var(--warm)}.owner em{color:var(--warm)}
+.owner em{color:var(--warm)}
 .og{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .owner h2{font-size:clamp(30px,4vw,44px);font-weight:800}.owner p.lead{opacity:.8;font-size:18px;margin:18px 0 24px}
 .owner ul{list-style:none;padding:0;margin:0}.owner li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent);font-weight:600}
 .owner li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--warm) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315201b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
 .panel{background:var(--card);color:var(--ink);border-radius:22px;padding:20px}
 .prow2{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-weight:700;font-size:15px}.prow2:first-of-type{border-top:0}
-.step-ctl{display:flex;align-items:center;gap:10px}.step-ctl button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Manrope;cursor:pointer}
+.step-ctl{display:flex;align-items:center;gap:10px}.step-ctl button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Manrope;cursor:pointer}
 .step-ctl b{min-width:16px;text-align:center}
 .inboxrow{margin-top:12px;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
 @media (max-width:820px){.og{grid-template-columns:1fr;gap:32px}}
@@ -163,7 +167,6 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 <section class="owner" id="shops">
   <div class="wrap og">
     <div>
-      <span class="kicker" data-i="owner.kicker"></span>
       <h2 data-h="owner.title"></h2>
       <p class="lead" data-i="owner.d"></p>
       <ul><li data-i="owner.l1"></li><li data-i="owner.l2"></li><li data-i="owner.l3"></li></ul>
@@ -179,14 +182,14 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 <style>
 .price-card{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;text-align:center}
 .badge{display:inline-block;background:var(--low-bg);color:var(--low);font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:12px}
-.amount{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1}.per{color:var(--muted);font-weight:600}
+.amount{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1}.per{display:block;margin-top:8px;color:var(--muted);font-weight:600}
 .feat{list-style:none;padding:0;margin:24px 0;text-align:left}.feat li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px;font-weight:600}
-.feat li::before{content:"✓";color:var(--accent);font-weight:800}
+.feat li::before{content:"";width:20px;height:20px;flex:none;margin-top:3px;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat}
 .price-card .btn{width:100%}
 </style>
 <section id="pricing">
   <div class="wrap">
-    <div class="head" style="text-align:center;margin-left:auto;margin-right:auto"><span class="kicker" data-i="price.kicker"></span><h2 data-i="price.title"></h2></div>
+    <div class="head" style="text-align:center;margin-left:auto;margin-right:auto"><h2 data-i="price.title"></h2></div>
     <div class="price-card">
       <span class="badge" data-i="price.badge"></span>
       <div><span class="amount">€19</span> <span class="per" data-i="price.per"></span></div>
@@ -232,7 +235,7 @@ form .btn{width:100%;margin-top:18px}
 </style>
 <section id="signup">
   <div class="wrap sg">
-    <div><span class="kicker" data-i="su.kicker"></span><h2 data-i="su.title"></h2><p class="lead" data-i="su.d"></p></div>
+    <div><h2 data-i="su.title"></h2><p class="lead" data-i="su.d"></p></div>
     <form id="form" novalidate>
       <div class="fgrid">
         <div class="field full"><label for="shop" data-i="su.shop"></label><input id="shop" name="shop" autocomplete="organization"></div>
@@ -256,52 +259,52 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
 <script>
 const T={
 fr:{"nav.how":"Comment ça marche","nav.shops":"Pour les commerçants","nav.pricing":"Tarif","nav.faq":"FAQ","nav.demo":"Essayer la démo",
-"hero.kicker":"Pour les commerces indépendants au Luxembourg","hero.title":"Votre vitrine <em>répond</em> à vos clients.","hero.sub":"Un QR code sous chaque article. Vos clients le scannent, voient les tailles en stock, réservent ou vous posent une question, même quand vous êtes fermé. Sans application à télécharger.","hero.cta1":"Essayer la démo","hero.cta2":"Accès anticipé","hero.note":"Prêt en 10 minutes · Fonctionne sur tous les téléphones",
+"hero.title":"Votre vitrine <em>répond</em> à vos clients.","hero.sub":"Un QR code sous chaque article. Vos clients le scannent, voient les tailles en stock, réservent ou vous posent une question, même quand vous êtes fermé. Sans application à télécharger.","hero.cta1":"Essayer la démo","hero.cta2":"Accès anticipé","hero.note":"Pour les commerces indépendants du Luxembourg · Prêt en 10 minutes","ph.left":"{n} restants",
 "ph.item":"Manteau en laine","ph.left3":"3 restants","ph.last":"Dernier","ph.out":"Épuisé","ph.reserve":"Réserver jusqu'à 18h","ph.notif":"Nouvelle réservation · Taille M",
-"how.kicker":"Comment ça marche","how.title":"Trois étapes, zéro application",
+"how.title":"Trois étapes, zéro application",
 "s1.t":"Collez un QR code sous vos articles","s1.d":"En vitrine, en rayon ou sur le cintre. Nous les imprimons pour vous.","s2.t":"Vos clients scannent et voient votre stock","s2.d":"Tailles, couleurs et quantités restantes, en français, allemand, anglais ou portugais.","s3.t":"Vous recevez réservations et questions","s3.d":"Directement sur votre téléphone. Répondez en un geste, l'article attend au comptoir.",
-"ben.kicker":"Ce que ça change","ben.title":"Moins de questions. Plus de ventes.",
-"b1.t":"Vendez même fermé","b1.d":"Le soir et le dimanche, votre vitrine continue de prendre des réservations.","b2.t":"Moins d'interruptions","b2.d":"Votre équipe ne court plus en réserve pour « vous l'avez en 40 ? ».","b3.t":"La langue de chaque client","b3.d":"Au Luxembourg, on parle plusieurs langues. Votre vitrine aussi.","b4.t":"Rien à installer","b4.d":"Vos clients utilisent l'appareil photo de leur téléphone. Vous, n'importe quel téléphone ou tablette.",
-"owner.kicker":"Côté commerçant","owner.title":"Le stock à jour en <em>un geste</em>","owner.d":"Vendu la dernière taille M ? Touchez moins. Vos clients le voient aussitôt. Réservations et questions arrivent dans une seule boîte, simple.","owner.l1":"Réservations avec code de retrait","owner.l2":"Questions répondues depuis votre téléphone","owner.l3":"Les articles les plus scannés, en un coup d'œil",
-"price.kicker":"Tarif","price.title":"Un prix simple","price.badge":"Prix de lancement","price.per":"/ mois par commerce","price.f1":"Articles et QR codes illimités","price.f2":"Réservations et questions","price.f3":"4 langues pour vos clients","price.f4":"Sans engagement","price.cta":"Demander l'accès anticipé",
-"faq.title":"Questions fréquentes","q1":"Mes clients doivent-ils télécharger une application ?","a1":"Non. Ils scannent le QR code avec l'appareil photo de leur téléphone et la page s'ouvre aussitôt.","q2":"Et si le stock affiché n'est pas juste ?","a2":"Vous le mettez à jour en un geste à chaque vente. Et vos clients peuvent toujours vous poser une question.","q3":"Faut-il un logiciel de caisse ?","a3":"Non. Vous gérez à la main le stock de votre vitrine et de vos meilleures ventes. La connexion aux caisses est prévue.","q4":"Est-ce adapté à mon commerce ?","a4":"Idéal pour les vêtements, chaussures, accessoires, jouets et boutiques cadeaux : partout où l'on demande « vous l'avez en… ? ».",
-"su.kicker":"Accès anticipé","su.title":"Faites partie des premiers commerces au Luxembourg","su.d":"Laissez vos coordonnées, nous vous contactons pour installer votre boutique ensemble.","su.shop":"Nom du commerce","su.email":"E-mail","su.type":"Type de commerce","su.types":["Vêtements","Chaussures","Accessoires","Jouets et cadeaux","Autre"],"su.city":"Localité","su.submit":"Demander l'accès","su.ok":"Merci ! Nous vous contactons très bientôt.","su.req":"Indiquez le nom du commerce et un e-mail valide.","su.net":"Envoi impossible pour le moment. Réessayez dans un instant.","su.sending":"Envoi…","su.priv":"Vos coordonnées servent uniquement à vous contacter au sujet de ScanStock.",
+"ben.title":"Moins de questions. Plus de ventes.",
+"b1.t":"Vendez même fermé","b1.d":"Le soir et le dimanche, votre vitrine continue de prendre des réservations.","b2.t":"Moins d'interruptions","b2.d":"Votre équipe ne court plus en réserve pour « vous l'avez en 40 ? ».","b3.t":"La langue de chaque client","b3.d":"Au Luxembourg, on parle plusieurs langues. Votre vitrine aussi.","b4.t":"Rien à installer","b4.d":"Vos clients utilisent l'appareil photo de leur téléphone. Vous, n'importe quel téléphone ou tablette.",
+"owner.title":"Le stock à jour en <em>un geste</em>","owner.d":"Vendu la dernière taille M ? Touchez moins. Vos clients le voient aussitôt. Réservations et questions arrivent dans une seule boîte, simple.","owner.l1":"Réservations avec code de retrait","owner.l2":"Questions répondues depuis votre téléphone","owner.l3":"Les articles les plus scannés, en un coup d'œil",
+"price.title":"Un prix simple","price.badge":"Prix de lancement","price.per":"/ mois par commerce","price.f1":"Articles et QR codes illimités","price.f2":"Réservations et questions","price.f3":"4 langues pour vos clients","price.f4":"Sans engagement","price.cta":"Demander l'accès anticipé",
+"faq.title":"Questions fréquentes","q1":"Mes clients doivent-ils télécharger une application ?","a1":"Non. Ils scannent le QR code avec l'appareil photo de leur téléphone et la page s'ouvre aussitôt.","q2":"Et si le stock affiché n'est pas juste ?","a2":"Vous le mettez à jour en un geste à chaque vente. Et vos clients peuvent toujours vous poser une question.","q3":"Faut-il un logiciel de caisse ?","a3":"Non. Vous gérez à la main le stock de votre vitrine et de vos meilleures ventes. La connexion aux caisses est prévue.","q4":"Est-ce adapté à mon commerce ?","a4":"Idéal pour les vêtements, chaussures, accessoires, jouets et boutiques cadeaux : partout où l'on demande « vous l'avez en… ? ».",
+"su.title":"Faites partie des premiers commerces au Luxembourg","su.d":"Laissez vos coordonnées, nous vous contactons pour installer votre boutique ensemble.","su.shop":"Nom du commerce","su.email":"E-mail","su.type":"Type de commerce","su.types":["Vêtements","Chaussures","Accessoires","Jouets et cadeaux","Autre"],"su.city":"Localité","su.submit":"Demander l'accès","su.ok":"Merci ! Nous vous contactons très bientôt.","su.req":"Indiquez le nom du commerce et un e-mail valide.","su.net":"Envoi impossible pour le moment. Réessayez dans un instant.","su.sending":"Envoi…","su.priv":"Vos coordonnées servent uniquement à vous contacter au sujet de ScanStock.",
 "footer":"© 2026 ScanStock · Conçu au Luxembourg"},
 en:{"nav.how":"How it works","nav.shops":"For shops","nav.pricing":"Pricing","nav.faq":"FAQ","nav.demo":"Try the demo",
-"hero.kicker":"For independent shops in Luxembourg","hero.title":"Your shop window <em>answers</em> your customers.","hero.sub":"A QR code under every item. Customers scan it, see which sizes are in stock, reserve it or ask you a question, even when you're closed. No app to download.","hero.cta1":"Try the demo","hero.cta2":"Get early access","hero.note":"Set up in 10 minutes · Works on every phone",
+"hero.title":"Your shop window <em>answers</em> your customers.","hero.sub":"A QR code under every item. Customers scan it, see which sizes are in stock, reserve it or ask you a question, even when you're closed. No app to download.","hero.cta1":"Try the demo","hero.cta2":"Get early access","hero.note":"For independent shops in Luxembourg · Set up in 10 minutes","ph.left":"{n} left",
 "ph.item":"Wool blend coat","ph.left3":"3 left","ph.last":"Last one","ph.out":"Sold out","ph.reserve":"Reserve until 18:00","ph.notif":"New reservation · Size M",
-"how.kicker":"How it works","how.title":"Three steps, zero apps",
+"how.title":"Three steps, zero apps",
 "s1.t":"Stick a QR code under your items","s1.d":"In the window, on the shelf or on the hanger. We print them for you.","s2.t":"Customers scan and see your stock","s2.d":"Sizes, colors and what's left, in French, German, English or Portuguese.","s3.t":"You get reservations and questions","s3.d":"Straight to your phone. Answer in one tap, and the item waits at the counter.",
-"ben.kicker":"What changes","ben.title":"Fewer questions. More sales.",
+"ben.title":"Fewer questions. More sales.",
 "b1.t":"Sell when you're closed","b1.d":"In the evening and on Sundays, your window keeps taking reservations.","b2.t":"Fewer interruptions","b2.d":"Your staff stop running to the stockroom for \"do you have it in a 40?\".","b3.t":"Every customer's language","b3.d":"Luxembourg speaks many languages. Now your window does too.","b4.t":"Nothing to install","b4.d":"Customers use their phone camera. You use any phone or tablet.",
-"owner.kicker":"For the shop owner","owner.title":"Update stock in <em>one tap</em>","owner.d":"Sold the last size M? Tap minus. Customers see it instantly. Reservations and questions land in one simple inbox.","owner.l1":"Reservations with a pickup code","owner.l2":"Answer questions from your phone","owner.l3":"See your most-scanned items at a glance",
-"price.kicker":"Pricing","price.title":"One simple price","price.badge":"Launch price","price.per":"/ month per shop","price.f1":"Unlimited items and QR codes","price.f2":"Reservations and questions","price.f3":"4 languages for your customers","price.f4":"Cancel anytime","price.cta":"Request early access",
+"owner.title":"Update stock in <em>one tap</em>","owner.d":"Sold the last size M? Tap minus. Customers see it instantly. Reservations and questions land in one simple inbox.","owner.l1":"Reservations with a pickup code","owner.l2":"Answer questions from your phone","owner.l3":"See your most-scanned items at a glance",
+"price.title":"One simple price","price.badge":"Launch price","price.per":"/ month per shop","price.f1":"Unlimited items and QR codes","price.f2":"Reservations and questions","price.f3":"4 languages for your customers","price.f4":"Cancel anytime","price.cta":"Request early access",
 "faq.title":"Questions","q1":"Do my customers need to download an app?","a1":"No. They scan the QR code with their phone camera and the page opens straight away.","q2":"What if the stock shown is wrong?","a2":"You update it in one tap whenever something sells. And customers can always send you a question instead.","q3":"Do I need a till system?","a3":"No. You manage stock by hand for your window and bestsellers. Connecting to till systems is planned.","q4":"Does it suit my kind of shop?","a4":"It's ideal for clothing, shoes, accessories, toys and gift shops: anywhere customers ask \"do you have it in…?\".",
-"su.kicker":"Early access","su.title":"Be one of the first shops in Luxembourg","su.d":"Leave your details and we'll get in touch to set up your shop together.","su.shop":"Shop name","su.email":"Email","su.type":"Type of shop","su.types":["Clothing","Shoes","Accessories","Toys and gifts","Other"],"su.city":"Town","su.submit":"Request access","su.ok":"Thank you! We'll be in touch very soon.","su.req":"Enter the shop name and a valid email.","su.net":"Couldn't send right now. Try again in a moment.","su.sending":"Sending…","su.priv":"We only use your details to contact you about ScanStock.",
+"su.title":"Be one of the first shops in Luxembourg","su.d":"Leave your details and we'll get in touch to set up your shop together.","su.shop":"Shop name","su.email":"Email","su.type":"Type of shop","su.types":["Clothing","Shoes","Accessories","Toys and gifts","Other"],"su.city":"Town","su.submit":"Request access","su.ok":"Thank you! We'll be in touch very soon.","su.req":"Enter the shop name and a valid email.","su.net":"Couldn't send right now. Try again in a moment.","su.sending":"Sending…","su.priv":"We only use your details to contact you about ScanStock.",
 "footer":"© 2026 ScanStock · Made in Luxembourg"},
 de:{"nav.how":"So funktioniert's","nav.shops":"Für Händler","nav.pricing":"Preis","nav.faq":"FAQ","nav.demo":"Demo testen",
-"hero.kicker":"Für unabhängige Geschäfte in Luxemburg","hero.title":"Ihr Schaufenster <em>antwortet</em> Ihren Kunden.","hero.sub":"Ein QR-Code unter jedem Artikel. Kunden scannen ihn, sehen die verfügbaren Größen, reservieren oder stellen Ihnen eine Frage, auch wenn Sie geschlossen haben. Ohne App-Download.","hero.cta1":"Demo testen","hero.cta2":"Früher Zugang","hero.note":"In 10 Minuten eingerichtet · Funktioniert auf jedem Handy",
+"hero.title":"Ihr Schaufenster <em>antwortet</em> Ihren Kunden.","hero.sub":"Ein QR-Code unter jedem Artikel. Kunden scannen ihn, sehen die verfügbaren Größen, reservieren oder stellen Ihnen eine Frage, auch wenn Sie geschlossen haben. Ohne App-Download.","hero.cta1":"Demo testen","hero.cta2":"Früher Zugang","hero.note":"Für unabhängige Geschäfte in Luxemburg · In 10 Minuten eingerichtet","ph.left":"{n} übrig",
 "ph.item":"Wollmantel","ph.left3":"3 übrig","ph.last":"Letztes Stück","ph.out":"Ausverkauft","ph.reserve":"Bis 18 Uhr reservieren","ph.notif":"Neue Reservierung · Größe M",
-"how.kicker":"So funktioniert's","how.title":"Drei Schritte, keine App",
+"how.title":"Drei Schritte, keine App",
 "s1.t":"QR-Codes unter Ihre Artikel kleben","s1.d":"Im Schaufenster, im Regal oder am Bügel. Wir drucken sie für Sie.","s2.t":"Kunden scannen und sehen Ihren Bestand","s2.d":"Größen, Farben und Restbestand, auf Französisch, Deutsch, Englisch oder Portugiesisch.","s3.t":"Sie erhalten Reservierungen und Fragen","s3.d":"Direkt auf Ihr Handy. Mit einem Tipp antworten, der Artikel wartet an der Kasse.",
-"ben.kicker":"Was sich ändert","ben.title":"Weniger Fragen. Mehr Verkäufe.",
+"ben.title":"Weniger Fragen. Mehr Verkäufe.",
 "b1.t":"Verkaufen, auch wenn geschlossen ist","b1.d":"Abends und sonntags nimmt Ihr Schaufenster weiter Reservierungen an.","b2.t":"Weniger Unterbrechungen","b2.d":"Ihr Team muss nicht mehr für „Haben Sie das in 40?“ ins Lager laufen.","b3.t":"Die Sprache jedes Kunden","b3.d":"In Luxemburg spricht man viele Sprachen. Ihr Schaufenster jetzt auch.","b4.t":"Nichts zu installieren","b4.d":"Kunden nutzen ihre Handykamera. Sie jedes beliebige Handy oder Tablet.",
-"owner.kicker":"Für Händler","owner.title":"Bestand mit <em>einem Tipp</em> aktualisieren","owner.d":"Die letzte Größe M verkauft? Minus tippen. Kunden sehen es sofort. Reservierungen und Fragen landen in einem einfachen Posteingang.","owner.l1":"Reservierungen mit Abholcode","owner.l2":"Fragen direkt vom Handy beantworten","owner.l3":"Die meistgescannten Artikel auf einen Blick",
-"price.kicker":"Preis","price.title":"Ein einfacher Preis","price.badge":"Einführungspreis","price.per":"/ Monat pro Geschäft","price.f1":"Unbegrenzt Artikel und QR-Codes","price.f2":"Reservierungen und Fragen","price.f3":"4 Sprachen für Ihre Kunden","price.f4":"Jederzeit kündbar","price.cta":"Frühen Zugang anfragen",
+"owner.title":"Bestand mit <em>einem Tipp</em> aktualisieren","owner.d":"Die letzte Größe M verkauft? Minus tippen. Kunden sehen es sofort. Reservierungen und Fragen landen in einem einfachen Posteingang.","owner.l1":"Reservierungen mit Abholcode","owner.l2":"Fragen direkt vom Handy beantworten","owner.l3":"Die meistgescannten Artikel auf einen Blick",
+"price.title":"Ein einfacher Preis","price.badge":"Einführungspreis","price.per":"/ Monat pro Geschäft","price.f1":"Unbegrenzt Artikel und QR-Codes","price.f2":"Reservierungen und Fragen","price.f3":"4 Sprachen für Ihre Kunden","price.f4":"Jederzeit kündbar","price.cta":"Frühen Zugang anfragen",
 "faq.title":"Häufige Fragen","q1":"Müssen meine Kunden eine App herunterladen?","a1":"Nein. Sie scannen den QR-Code mit der Handykamera, und die Seite öffnet sich sofort.","q2":"Was, wenn der angezeigte Bestand nicht stimmt?","a2":"Sie aktualisieren ihn bei jedem Verkauf mit einem Tipp. Und Kunden können Ihnen jederzeit eine Frage schicken.","q3":"Brauche ich ein Kassensystem?","a3":"Nein. Den Bestand für Schaufenster und Bestseller pflegen Sie von Hand. Eine Anbindung an Kassensysteme ist geplant.","q4":"Passt das zu meinem Geschäft?","a4":"Ideal für Mode, Schuhe, Accessoires, Spielwaren und Geschenkläden: überall, wo Kunden fragen „Haben Sie das in …?“.",
-"su.kicker":"Früher Zugang","su.title":"Gehören Sie zu den ersten Geschäften in Luxemburg","su.d":"Hinterlassen Sie Ihre Daten. Wir melden uns und richten Ihr Geschäft gemeinsam mit Ihnen ein.","su.shop":"Name des Geschäfts","su.email":"E-Mail","su.type":"Art des Geschäfts","su.types":["Mode","Schuhe","Accessoires","Spielwaren und Geschenke","Andere"],"su.city":"Ort","su.submit":"Zugang anfragen","su.ok":"Danke! Wir melden uns sehr bald.","su.req":"Bitte Namen des Geschäfts und eine gültige E-Mail angeben.","su.net":"Senden gerade nicht möglich. Bitte gleich noch einmal versuchen.","su.sending":"Wird gesendet…","su.priv":"Wir nutzen Ihre Daten nur, um Sie zu ScanStock zu kontaktieren.",
+"su.title":"Gehören Sie zu den ersten Geschäften in Luxemburg","su.d":"Hinterlassen Sie Ihre Daten. Wir melden uns und richten Ihr Geschäft gemeinsam mit Ihnen ein.","su.shop":"Name des Geschäfts","su.email":"E-Mail","su.type":"Art des Geschäfts","su.types":["Mode","Schuhe","Accessoires","Spielwaren und Geschenke","Andere"],"su.city":"Ort","su.submit":"Zugang anfragen","su.ok":"Danke! Wir melden uns sehr bald.","su.req":"Bitte Namen des Geschäfts und eine gültige E-Mail angeben.","su.net":"Senden gerade nicht möglich. Bitte gleich noch einmal versuchen.","su.sending":"Wird gesendet…","su.priv":"Wir nutzen Ihre Daten nur, um Sie zu ScanStock zu kontaktieren.",
 "footer":"© 2026 ScanStock · Entwickelt in Luxemburg"},
 pt:{"nav.how":"Como funciona","nav.shops":"Para lojistas","nav.pricing":"Preço","nav.faq":"FAQ","nav.demo":"Experimentar a demo",
-"hero.kicker":"Para lojas independentes no Luxemburgo","hero.title":"A sua montra <em>responde</em> aos seus clientes.","hero.sub":"Um código QR em cada artigo. Os clientes digitalizam-no, veem os tamanhos em stock, reservam ou fazem-lhe uma pergunta, mesmo com a loja fechada. Sem aplicação para descarregar.","hero.cta1":"Experimentar a demo","hero.cta2":"Acesso antecipado","hero.note":"Pronto em 10 minutos · Funciona em qualquer telemóvel",
+"hero.title":"A sua montra <em>responde</em> aos seus clientes.","hero.sub":"Um código QR em cada artigo. Os clientes digitalizam-no, veem os tamanhos em stock, reservam ou fazem-lhe uma pergunta, mesmo com a loja fechada. Sem aplicação para descarregar.","hero.cta1":"Experimentar a demo","hero.cta2":"Acesso antecipado","hero.note":"Para lojas independentes no Luxemburgo · Pronto em 10 minutos","ph.left":"Restam {n}",
 "ph.item":"Casaco de lã","ph.left3":"Restam 3","ph.last":"Último","ph.out":"Esgotado","ph.reserve":"Reservar até às 18h","ph.notif":"Nova reserva · Tamanho M",
-"how.kicker":"Como funciona","how.title":"Três passos, nenhuma aplicação",
+"how.title":"Três passos, nenhuma aplicação",
 "s1.t":"Cole um código QR nos seus artigos","s1.d":"Na montra, na prateleira ou no cabide. Nós imprimimos por si.","s2.t":"Os clientes digitalizam e veem o seu stock","s2.d":"Tamanhos, cores e o que resta, em francês, alemão, inglês ou português.","s3.t":"Recebe reservas e perguntas","s3.d":"Diretamente no telemóvel. Responda com um toque, e o artigo espera no balcão.",
-"ben.kicker":"O que muda","ben.title":"Menos perguntas. Mais vendas.",
+"ben.title":"Menos perguntas. Mais vendas.",
 "b1.t":"Venda mesmo fechado","b1.d":"À noite e ao domingo, a sua montra continua a receber reservas.","b2.t":"Menos interrupções","b2.d":"A sua equipa deixa de correr ao armazém por causa de «tem isto no 40?».","b3.t":"A língua de cada cliente","b3.d":"No Luxemburgo fala-se muitas línguas. Agora a sua montra também.","b4.t":"Nada para instalar","b4.d":"Os clientes usam a câmara do telemóvel. Você, qualquer telemóvel ou tablet.",
-"owner.kicker":"Para o lojista","owner.title":"Atualize o stock com <em>um toque</em>","owner.d":"Vendeu o último tamanho M? Toque em menos. Os clientes veem logo. Reservas e perguntas chegam a uma caixa de entrada simples.","owner.l1":"Reservas com código de levantamento","owner.l2":"Responda a perguntas no telemóvel","owner.l3":"Os artigos mais digitalizados num relance",
-"price.kicker":"Preço","price.title":"Um preço simples","price.badge":"Preço de lançamento","price.per":"/ mês por loja","price.f1":"Artigos e códigos QR ilimitados","price.f2":"Reservas e perguntas","price.f3":"4 línguas para os seus clientes","price.f4":"Sem fidelização","price.cta":"Pedir acesso antecipado",
+"owner.title":"Atualize o stock com <em>um toque</em>","owner.d":"Vendeu o último tamanho M? Toque em menos. Os clientes veem logo. Reservas e perguntas chegam a uma caixa de entrada simples.","owner.l1":"Reservas com código de levantamento","owner.l2":"Responda a perguntas no telemóvel","owner.l3":"Os artigos mais digitalizados num relance",
+"price.title":"Um preço simples","price.badge":"Preço de lançamento","price.per":"/ mês por loja","price.f1":"Artigos e códigos QR ilimitados","price.f2":"Reservas e perguntas","price.f3":"4 línguas para os seus clientes","price.f4":"Sem fidelização","price.cta":"Pedir acesso antecipado",
 "faq.title":"Perguntas frequentes","q1":"Os meus clientes têm de descarregar uma aplicação?","a1":"Não. Digitalizam o código QR com a câmara do telemóvel e a página abre logo.","q2":"E se o stock mostrado estiver errado?","a2":"Atualiza-o com um toque a cada venda. E os clientes podem sempre enviar-lhe uma pergunta.","q3":"Preciso de um sistema de caixa?","a3":"Não. Gere à mão o stock da montra e dos artigos mais vendidos. A ligação a sistemas de caixa está prevista.","q4":"Serve para o meu tipo de loja?","a4":"Ideal para roupa, calçado, acessórios, brinquedos e lojas de presentes: onde quer que os clientes perguntem «tem isto no…?».",
-"su.kicker":"Acesso antecipado","su.title":"Seja uma das primeiras lojas no Luxemburgo","su.d":"Deixe os seus contactos e falamos consigo para configurar a sua loja em conjunto.","su.shop":"Nome da loja","su.email":"E-mail","su.type":"Tipo de loja","su.types":["Roupa","Calçado","Acessórios","Brinquedos e presentes","Outro"],"su.city":"Localidade","su.submit":"Pedir acesso","su.ok":"Obrigado! Entraremos em contacto muito em breve.","su.req":"Indique o nome da loja e um e-mail válido.","su.net":"Não foi possível enviar agora. Tente novamente daqui a pouco.","su.sending":"A enviar…","su.priv":"Usamos os seus dados apenas para o contactar sobre o ScanStock.",
+"su.title":"Seja uma das primeiras lojas no Luxemburgo","su.d":"Deixe os seus contactos e falamos consigo para configurar a sua loja em conjunto.","su.shop":"Nome da loja","su.email":"E-mail","su.type":"Tipo de loja","su.types":["Roupa","Calçado","Acessórios","Brinquedos e presentes","Outro"],"su.city":"Localidade","su.submit":"Pedir acesso","su.ok":"Obrigado! Entraremos em contacto muito em breve.","su.req":"Indique o nome da loja e um e-mail válido.","su.net":"Não foi possível enviar agora. Tente novamente daqui a pouco.","su.sending":"A enviar…","su.priv":"Usamos os seus dados apenas para o contactar sobre o ScanStock.",
 "footer":"© 2026 ScanStock · Feito no Luxemburgo"}};
 const LANGS=["fr","en","de","pt"];
 function pickLang(){
@@ -311,7 +314,7 @@ function pickLang(){
 }
 let lang=pickLang();
 const stockMini={S:1,M:3,L:0};
-function pillFor(n){const t=T[lang];return n===0?`<span class="pill out">${t["ph.out"]}</span>`:n===1?`<span class="pill low">${t["ph.last"]}</span>`:`<span class="pill ok">${n} ✓</span>`}
+function pillFor(n){const t=T[lang];return n===0?`<span class="pill out">${t["ph.out"]}</span>`:n===1?`<span class="pill low">${t["ph.last"]}</span>`:`<span class="pill ok">${t["ph.left"].replace("{n}",n)}</span>`}
 function renderMini(){
   document.getElementById("miniStock").innerHTML=Object.keys(stockMini).map(s=>`<div class="prow2"><span>${s} ${pillFor(stockMini[s])}</span><div class="step-ctl"><button data-s="${s}" data-d="-1" aria-label="−1 ${s}">−</button><b>${stockMini[s]}</b><button data-s="${s}" data-d="1" aria-label="+1 ${s}">+</button></div></div>`).join("");
 }
